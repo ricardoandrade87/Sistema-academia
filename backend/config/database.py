@@ -1,7 +1,7 @@
 import sqlite3
 from pathlib import Path
 
-DATABASE_DIR = Path(__file__).resolve().parent
+DATABASE_DIR = Path(__file__).resolve().parent.parent.parent
 DB_PATH = DATABASE_DIR / "database.sqlite"
 SCHEMA_PATH = DATABASE_DIR / "schema.sql"
 
