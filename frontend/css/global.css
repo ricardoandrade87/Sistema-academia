@@ -1,5 +1,4 @@
 :root{
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap'); /*fontes*/
     /* TEMA CLARO */
     --marca-vermelho: #D11D24;
     --marca-azul: #392FA9;
@@ -29,11 +28,14 @@
     --cor-borda: #343A49;
     --cor-texto-botao: #13151D;
 }
+body{
+    background-color:  var( --cor-fundo);
+}
 #theme {
     color: var(--cor-texto);
     background-color: var(--cor-card);
     position: fixed;
-    top: 20px;
+    bottom: 20px;
     right: 20px;
 
     width: 50px;

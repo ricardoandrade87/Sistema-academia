@@ -7,7 +7,6 @@ body {
     min-height: 100vh;
     margin: 0;
     font-family: 'Inter', sans-serif;
-    background-color:  var( --cor-fundo);
     input{
         padding-left: 4px;
         background-color: var( --cor-fundo);
