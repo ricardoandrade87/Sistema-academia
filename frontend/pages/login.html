@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem vindo(a)</title>
+    <link rel="stylesheet" href="/frontend/css/global.css">
+    <link rel="stylesheet" href="/frontend/css/login.css">
+    <script src="/frontend/js/theme.js" defer></script>
+    <script src="/frontend/js/login.js" defer></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+    const tema = localStorage.getItem("tema") || "dark";
+    document.documentElement.setAttribute("data-theme", tema);
+    </script>
+
+<abbr title="Altera o tema">
+    <button id="theme">
+        <i data-lucide="sun"></i>
+    </button>
+</abbr>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</head>
+<body>
+    <main id="container">
+        <div id="ttl">
+            <h2 id="styllu">STYLLU</h2> 
+            <h2 id="gym">ACADEMIA</h2>
+        </div>
+        <div id="sttl">
+            <h3>Bem Vindo(a)!</h3>
+            <h4>Entre em sua conta para continuar.</h4>
+        </div>
+        <div id="inputs">
+            <h3>E-mail</h3>
+            <input type="text" id="email" placeholder="seuemail@exemplo.com">
+            <h3>Senha</h3>
+            <input type="text" id="senha" placeholder="••••••••">
+        </div>
+            <button type="button" id="confirm">Entrar</button>
+    </main>
+</body>
+</html>

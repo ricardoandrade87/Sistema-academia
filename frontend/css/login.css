@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap'); /*fontes*/
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color:  var( --cor-fundo);
+    input{
+        padding-left: 4px;
+        background-color: var( --cor-fundo);
+        margin-top: -40px;
+        height: 40px;
+        width: 400px;
+        border: 2px solid var(--cor-borda);
+        border-radius: 5px;
+        font-size: 15px;
+        font-weight: bold;
+        color: var(--cor-texto-suave);
+        ::placeholder{
+        font-size: 15px;
+        font-weight: bold;
+        color: var(--cor-texto-suave);
+        }
+    }
+}
+#container{
+    background-color: var(--cor-card);
+	padding: 5px 20px 30px ;
+    border: solid 2px var(--cor-borda);
+    border-radius: 50px;
+    button{
+    border: none;
+    border-radius: 10px;
+    font-size: 20px;
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+    font-weight: bold;
+    height: 60px;
+    width: 409.56px;
+}
+button:hover{
+    background-color: var(--cor-primaria-hover);
+}
+}
+
+#ttl{
+    gap: 10px;
+    display: flex;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    #styllu{ 
+        color: var(--cor-primaria);
+        font-weight: 500;
+        font-size: 38px;
+    }
+    #gym{
+        margin-top: 43px;
+        color: var(--cor-secundaria);
+        font-weight: 500;
+        font-size: 26px;
+    }
+    margin-bottom: -40px;
+}
+#sttl{
+    h3{
+        font-weight: bold;
+        margin-bottom: -15px;
+        color: var(--cor-texto);
+    }
+    h4{
+        font-weight: lighter;
+        color: var(--cor-texto-suave);
+    }
+}
+#inputs{
+    margin-bottom: 20px;
+    h3{
+        color: var(--cor-texto);
+        text-align: left;
+    }
+}
