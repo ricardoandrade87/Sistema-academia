@@ -1,10 +1,11 @@
 import sqlite3
 from pathlib import Path
+from contextlib import closing
 
-DATABASE_DIR = Path(__file__).resolve().parent.parent.parent
-DB_PATH = DATABASE_DIR / "database.sqlite"
+project_root = Path(__file__).parent.parent.parent
+DATABASE_DIR = project_root / "database"
+DB_PATH = DATABASE_DIR / "academia.db"
 SCHEMA_PATH = DATABASE_DIR / "schema.sql"
-
 
 def get_db_connection() -> sqlite3.Connection:
     """Abre e retorna uma conexão configurada com o banco SQLite."""
@@ -31,7 +32,7 @@ def init_db() -> None:
         print("[AVISO] schema.sql está vazio.")
         return
 
-    with get_db_connection() as conn:
+    with closing(get_db_connection()) as conn:
         conn.executescript(sql_script)
         conn.commit()
     print(f"[OK] Banco conectado e schema aplicado em: {DB_PATH}")
