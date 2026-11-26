@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="/frontend/css/global.css">
+    <link rel="stylesheet" href="/frontend/css/cadastro_user.css">
+    <script src="/frontend/js/theme.js" defer></script>
+    <script type="module" src="../js/cadastro_user.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+    const tema = localStorage.getItem("tema") || "dark";
+    document.documentElement.setAttribute("data-theme", tema);
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js"></script>
+
+<abbr title="Alterar tema">
+    <button id="theme">
+        <i data-lucide="sun"></i>
+    </button>
+</abbr>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</head>
+<body>
+    <main id="container">
+        <div id="ttl">
+            <h2 id="styllu">STYLLU</h2> 
+            <h2 id="gym">ACADEMIA</h2>
+        </div>
+        <div id="inputs">
+            <h3>E-mail</h3>
+            <input type="text" id="email" placeholder="seuemail@exemplo.com">
+            <h3>Senha</h3>
+            <input type="text" id="senha" placeholder="••••••••">
+        </div>
+            <button type="button" id="confirm">Cadastre-se</button>
+    </main>
+</body>
+</html>

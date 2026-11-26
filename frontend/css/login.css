@@ -110,3 +110,10 @@ body {
         text-align: left;
     }
 }
+#cadastro{
+        margin-top: 30px;
+        color: var(--cor-texto);
+        a{
+            color: var(--cor-secundaria);
+        }
+}
