@@ -30,7 +30,7 @@ body {
 	padding: 5px 20px 30px ;
     border: solid 2px var(--cor-borda);
     border-radius: 50px;
-    button{
+    #confirm{
     border: none;
     border-radius: 10px;
     font-size: 20px;
@@ -39,12 +39,12 @@ body {
     font-weight: bold;
     height: 60px;
     width: 409.56px;
+    cursor: pointer;
 }
-button:hover{
+#confirm:hover{
     background-color: var(--cor-primaria-hover);
 }
 }
-
 #ttl{
     gap: 10px;
     display: flex;
@@ -64,15 +64,44 @@ button:hover{
     margin-bottom: -40px;
 }
 #sttl{
+    margin-top: -50px;
+    margin-bottom: 40px;
     h3{
         font-weight: bold;
         margin-bottom: -15px;
         color: var(--cor-texto);
     }
-    h4{
-        font-weight: lighter;
-        color: var(--cor-texto-suave);
+}
+#google{
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 400px;
+    height: 50px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+    margin-bottom: 25px;
+
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    img{
+        height: 22px;
+        width: 22px;
     }
+}
+#google:hover{
+    transition: 0.2s;
+    background-color: var(--cor-texto);
+    color: var(--cor-fundo);
+}
+#linha{
+    border: solid 1px var(--cor-borda);
 }
 #inputs{
     margin-bottom: 20px;
