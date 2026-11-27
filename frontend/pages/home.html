@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/frontend/css/global.css">
     <link rel="stylesheet" href="/frontend/css/home.css">
     <script src="/frontend/js/theme.js" defer></script>
-    <script src="/frontend/js/home.js" defer></script>
+    <script src="../js/home.js" defer></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
     const tema = localStorage.getItem("tema") || "dark";
@@ -24,9 +24,25 @@
         lucide.createIcons();
     </script>
 </head>
-<body>
-    <header>
-        <div id="ttl"><h1>Área do professor</h1></div>
-    </header>
+    <div class="alin">
+        <div id="menu">
+            <div id="ttlm">
+                <h2 id="styllu">STYLLU</h2>
+                <h2 id="gym">ACADEMIA</h2>
+            </div>
+            <div class="botoes">
+                <hr>
+                <button id="home"> <i class="icon_menu" data-lucide="home"></i><span>Início</span></button>
+                <button id="alunos"> <i class="icon_menu" data-lucide="user"></i><span>Alunos</span></button>
+                <button id="Fichas"> <i class="icon_menu" data-lucide="file"></i><span>Fichas</span></button>
+                <button id="Lista_exerc"> <i class="icon_menu" data-lucide="dumbbell"></i><span>Exercícios</span></button>
+                    <hr id="linha_fim">
+                    <button id="sair"> <i class="icon_menu" data-lucide="square-arrow-left-exit"></i><span>Sair</span></button>
+            </div>
+        </div>
+        <header>
+            <div id="ttlh"><h1> <span>|</span>Área do professor</h1></div>
+        </header>
+    </div>
 </body>
 </html>
