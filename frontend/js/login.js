@@ -31,7 +31,7 @@ confirm.addEventListener("click", async () => {
         return;
     }
     try{
-        const result = await signInWithEmailAndPassword(
+        const result = await signInWithEmailAndPassword( //procura email e senha já registrados
             auth, email, senha
         );
         console.log("Usuário detectado: ", result.user);
