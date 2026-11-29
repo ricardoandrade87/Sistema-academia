@@ -20,8 +20,8 @@ confirm.addEventListener("click", async () =>{
         alert("As senhas não coincidem.");
         return;
     }
-    if(senha.length < 6){
-        alert("A senha deve conter no mínimo 6 caracteres");
+    if(senha.length < 8){
+        alert("A senha deve conter no mínimo 8 caracteres");
         return;
     }
     try{
