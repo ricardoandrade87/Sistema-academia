@@ -1,6 +1,7 @@
 from dataclasses import dataclass
-from typing import Optional
 from sqlite3 import Row
+from typing import Optional
+
 
 @dataclass
 class Professor:
@@ -13,7 +14,7 @@ class Professor:
         return cls(
             id=row["id"],
             email=row["email"],
-            senha_hash=row["senha_hash"]
+            senha_hash=row["senha_hash"],
         )
 
     def to_dict(self) -> dict:

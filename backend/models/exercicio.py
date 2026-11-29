@@ -3,14 +3,14 @@ from typing import Optional
 from sqlite3 import Row
 
 @dataclass
-class exercicio:
+class Exercicio:
     nome: str
-    descricao: optional[str] = None
-    grupo_muscular: optional[str] = None
+    descricao: Optional[str] = None
+    grupo_muscular: Optional[str] = None
     id: Optional[int] = None
 
     @classmethod
-    def from_row(cls, row: Row) -> "exercicio":
+    def from_row(cls, row: Row) -> "Exercicio":
         return cls(
             id=row["id"],
             nome=row["nome"],

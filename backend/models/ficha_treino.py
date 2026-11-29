@@ -4,21 +4,27 @@ from sqlite3 import Row
 
 @dataclass
 class FichaTreino:
-    id: Optional[int] = None
+    id_aluno: int
     nome: str
-    descricao: str
-    professor_id: Optional[int] = None
+    dia_semana: str
+    observacoes: Optional[str] = None
+    id: Optional[int] = None
 
     @classmethod
     def from_row(cls, row: Row) -> "FichaTreino":
         return cls(
-           
+            id=row["id"],
+            id_aluno=row["id_aluno"],
+            nome=row["nome"],
+            dia_semana=row["dia_semana"],
+            observacoes=row["observacoes"]
         )
 
     def to_dict(self) -> dict:
         return {
             "id": self.id,
+            "id_aluno": self.id_aluno,
             "nome": self.nome,
-            "descricao": self.descricao,
-            "professor_id": self.professor_id
+            "dia_semana": self.dia_semana,
+            "observacoes": self.observacoes
         }

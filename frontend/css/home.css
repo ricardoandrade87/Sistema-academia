@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap'); /*fontes*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;;
+}
+.alin{
+    display: flex;
+}
+#menu{
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+    padding: 40px 30px 20px;
+    height: 100%;
+    hr{
+        border: 1px solid var(--cor-borda);
+    }
+    button{ 
+        font-family: 'Inter', sans-serif;
+        font-size: 22px;
+        font-weight: bolder;
+        height: 60px;
+        width: 275px;
+        border-radius: 10px;
+        background-color: var(--cor-fundo);
+        color: var(--cor-texto);
+        border: none;
+        cursor: pointer;
+        span{
+            position: absolute;
+            left: 80px;
+            margin-top: -13px;
+        } 
+    }
+    button:hover{
+            background-color: var(--cor-primaria);
+            color: white;
+        }
+}
+#ttlm{
+    display: flex;
+    gap: 5px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 30px;
+    margin-top: -10px;
+    #styllu{ 
+        color: var(--cor-primaria);
+        font-weight: 500;
+        font-size: 40px;
+    }
+    #gym{
+        margin-top: 10px;
+        color: var(--cor-secundaria);
+        font-weight: 500;
+        font-size: 28px;
+    }
+}
+.icon_menu{
+   position: absolute;
+   left: 45px;
+   margin-top: -11px;
+}
+.botoes{
+    hr{
+        margin-top: -20px;
+        margin-bottom: 10px;
+    }
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+#linha_fim{
+    margin-top: 250px;
+    margin-bottom: -10px;
+}
+header{
+    height: 100px;
+    width: 100%;
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
+    border-bottom: 2px solid var(--cor-borda);
+}
+#ttlh{
+    display: flex;
+    h1{
+        font-size: 40px;
+        gap: 5px;
+        display: flex;
+        justify-content: flex-start;
+        padding-left: 15px;
+        padding-top: 25px;
+        span{
+            color: var(--cor-primaria);
+        }
+    }
+}
