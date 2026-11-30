@@ -3,15 +3,10 @@ const API_URL = "http://127.0.0.1:5000";
 const confirmBtn = document.getElementById("confirm");
 
 confirmBtn.addEventListener("click", async () => {
-    const nome = document.getElementById("nome").value.trim();
     const email = document.getElementById("email").value.trim();
     const senha = document.getElementById("senha").value;
     const confirmarSenha = document.getElementById("confirmar_senha").value;
 
-    if (!nome || !email || !senha || !confirmarSenha) {
-        alert("Preencha todos os campos.");
-        return;
-    }
 
     if (senha.length < 6) {
         alert("A senha deve ter pelo menos 6 caracteres.");
