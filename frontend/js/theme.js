@@ -1,3 +1,6 @@
+const tema = localStorage.getItem("tema") || "dark";
+document.documentElement.setAttribute("data-theme", tema);
+
 const botao = document.getElementById("theme");
 const html = document.documentElement;
 

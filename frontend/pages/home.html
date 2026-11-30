@@ -6,13 +6,11 @@
     <title>Área do professor</title>
     <link rel="stylesheet" href="/frontend/css/global.css">
     <link rel="stylesheet" href="/frontend/css/home.css">
+    <link rel="stylesheet" href="/frontend/css/task_bar.css">
     <script src="/frontend/js/theme.js" defer></script>
     <script src="../js/home.js" defer></script>
+    <script src="../js/task_bar.js" defer></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-    const tema = localStorage.getItem("tema") || "dark";
-    document.documentElement.setAttribute("data-theme", tema);
-    </script>
 
 <abbr title="Alterar tema">
     <button id="theme">
@@ -31,12 +29,10 @@
                 <h2 id="gym">ACADEMIA</h2>
             </div>
             <div class="botoes">
-                <hr>
                 <button id="home"> <i class="icon_menu" data-lucide="home"></i><span>Início</span></button>
                 <button id="alunos"> <i class="icon_menu" data-lucide="user"></i><span>Alunos</span></button>
                 <button id="Fichas"> <i class="icon_menu" data-lucide="file"></i><span>Fichas</span></button>
                 <button id="Lista_exerc"> <i class="icon_menu" data-lucide="dumbbell"></i><span>Exercícios</span></button>
-                    <hr id="linha_fim">
                     <button id="sair"> <i class="icon_menu" data-lucide="square-arrow-left-exit"></i><span>Sair</span></button>
             </div>
         </div>

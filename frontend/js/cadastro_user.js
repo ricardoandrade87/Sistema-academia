@@ -13,8 +13,8 @@ confirmBtn.addEventListener("click", async () => {
         return;
     }
 
-    if (senha.length < 6) {
-        alert("A senha deve ter pelo menos 6 caracteres.");
+    if (senha.length < 8) {
+        alert("A senha deve ter pelo menos 8 caracteres.");
         return;
     }
 

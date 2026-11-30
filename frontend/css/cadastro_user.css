@@ -70,3 +70,9 @@ body {
         text-align: left;
     }
 }
+#login{
+margin-top: 30px;
+a{
+color: var(--cor-secundaria);
+}
+}
