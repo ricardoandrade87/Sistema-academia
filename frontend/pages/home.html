@@ -4,19 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Área do professor</title>
-    <link rel="stylesheet" href="/frontend/css/global.css">
-    <link rel="stylesheet" href="/frontend/css/home.css">
-    <script src="/frontend/js/theme.js" defer></script>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/home.css">
+    <script src="../js/theme.js" defer></script>
     <script src="../js/home.js" defer></script>
+    <script src="../js/task_bar.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
     const tema = localStorage.getItem("tema") || "dark";
     document.documentElement.setAttribute("data-theme", tema);
     </script>
 
-<abbr title="Alterar tema">
-    <button id="theme">
-        <i data-lucide="sun"></i>
+<body>   
+    <abbr title="Alterar tema">
+        <button id="theme">
+         <i data-lucide="sun"></i>
     </button>
 </abbr>
 

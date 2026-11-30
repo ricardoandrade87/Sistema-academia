@@ -1,0 +1,67 @@
+/*Css da barra de tarefas*/
+#menu{
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+    padding: 40px 20px 20px;
+    height: 100%;
+    hr{
+        border: 1px solid var(--cor-borda);
+    }
+    button{
+        margin-left: 25px;
+        font-family: 'Inter', sans-serif;
+        font-size: 24px;
+        font-weight: bolder;
+        height: 80px;
+        width: 250px;
+        background-color: var(--cor-card);
+        color: var(--cor-texto);
+        border: none;
+        cursor: pointer;
+        span{
+            position: absolute;
+            left: 95px;
+            margin-top: -13px;
+        } 
+    }
+    button:hover{
+            border-radius: 10px;
+            background-color: var(--cor-primaria);
+            color: white;
+        }
+}
+#ttlm{
+    display: flex;
+    gap: 5px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 30px;
+    margin-top: -10px;
+    #styllu{ 
+        color: var(--cor-primaria);
+        font-weight: 500;
+        font-size: 40px;
+    }
+    #gym{
+        margin-top: 10px;
+        color: var(--cor-secundaria);
+        font-weight: 500;
+        font-size: 28px;
+    }
+}
+.icon_menu{
+   position: absolute;
+   left: 65px;
+   margin-top: -11px;
+}
+.botoes{
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+#sair{
+    margin-top: 250px;
+    margin-bottom: 30px;
+}
