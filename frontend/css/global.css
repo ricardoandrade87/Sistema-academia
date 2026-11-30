@@ -30,6 +30,7 @@
 }
 body{
     background-color:  var( --cor-fundo);
+    color: var(--cor-texto)
 }
 #theme {
     color: var(--cor-texto);
