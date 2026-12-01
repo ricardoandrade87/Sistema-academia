@@ -3,6 +3,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (btnSair) {
         btnSair.addEventListener("click", () => {
+            if(!window.confirm("Deseja realmente sair?")){
+                return;
+            }
             localStorage.removeItem("professorLogado");
             window.location.href = "login.html";
         });

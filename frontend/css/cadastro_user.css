@@ -61,7 +61,16 @@ body {
         font-weight: 500;
         font-size: 26px;
     }
-    margin-bottom: -40px;
+     margin-bottom: -40px;
+}
+#sttl{
+    margin-top: -50px;
+    margin-bottom: 40px;
+    h3{
+        font-weight: bold;
+        margin-bottom: -15px;
+        color: var(--cor-texto);
+    }
 }
 #inputs{
     margin-bottom: 20px;
@@ -69,4 +78,12 @@ body {
         color: var(--cor-texto);
         text-align: left;
     }
+}
+#login{
+        margin-top: 30px;
+        color: var(--cor-texto);
+        a{
+            font-weight: bolder;
+            color: var(--cor-secundaria);
+        }
 }

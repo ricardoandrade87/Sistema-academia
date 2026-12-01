@@ -114,6 +114,7 @@ body {
         margin-top: 30px;
         color: var(--cor-texto);
         a{
+            font-weight: bolder;
             color: var(--cor-secundaria);
         }
 }

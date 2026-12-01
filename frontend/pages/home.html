@@ -6,6 +6,7 @@
     <title>Área do professor</title>
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/task_bar.css">
     <script src="../js/theme.js" defer></script>
     <script src="../js/home.js" defer></script>
     <script src="../js/task_bar.js"></script>
@@ -13,7 +14,7 @@
     <script>
     const tema = localStorage.getItem("tema") || "dark";
     document.documentElement.setAttribute("data-theme", tema);
-    </script>
+    </script>   
 
 <body>   
     <abbr title="Alterar tema">
@@ -27,24 +28,78 @@
     </script>
 </head>
     <div class="alin">
-        <div id="menu">
-            <div id="ttlm">
-                <h2 id="styllu">STYLLU</h2>
-                <h2 id="gym">ACADEMIA</h2>
+            <div id="menu">
+                <div id="ttlm">
+                    <h2 id="styllu">STYLLU</h2>
+                    <h2 id="gym">ACADEMIA</h2>
+                </div>
+                <div class="botoes_tsk">
+                    <button id="home"> <i class="icon_menu" data-lucide="home"></i><span>Início</span></button>
+                    <button id="alunos_btn"> <i class="icon_menu" data-lucide="user"></i><span>Alunos</span></button>
+                    <button id="Fichas"> <i class="icon_menu" data-lucide="file"></i><span>Fichas</span></button>
+                    <button id="Lista_exerc"> <i class="icon_menu" data-lucide="dumbbell"></i><span>Exercícios</span></button>
+                        <button id="sair"> <i class="icon_menu" data-lucide="square-arrow-left-exit"></i><span>Sair</span></button>
+                </div>
             </div>
-            <div class="botoes">
-                <hr>
-                <button id="home"> <i class="icon_menu" data-lucide="home"></i><span>Início</span></button>
-                <button id="alunos"> <i class="icon_menu" data-lucide="user"></i><span>Alunos</span></button>
-                <button id="Fichas"> <i class="icon_menu" data-lucide="file"></i><span>Fichas</span></button>
-                <button id="Lista_exerc"> <i class="icon_menu" data-lucide="dumbbell"></i><span>Exercícios</span></button>
-                    <hr id="linha_fim">
-                    <button id="sair"> <i class="icon_menu" data-lucide="square-arrow-left-exit"></i><span>Sair</span></button>
+            <div id="area_principal">
+                <header>
+                    <div id="ttlh"> <h1>&nbsp;&nbsp;&nbsp;<span>|</span>Área do professor</h1>
+                    </div>
+                </header>
+                    </div>
+                    <main class="conteudo">
+                    <div id="ttl">
+                        <h1>Bem vindo(a), Professor!</h1>
+                        <h3>Gerencie alunos, crie fichas de treino e as imprima com facilidade.</h3>
+                    </div>
+                    <div class="botoes">
+                        <button id="Nv_ficha">
+                            <i class="icon_red" data-lucide="file-plus-corner"></i>
+                            <div class="txt btn">
+                                <h1>Nova Ficha</h1>
+                                <p>Criar ficha de treino.</p>
+                            </div>
+                        </button>
+                        <button id="Cad_aluno">
+                            <i class="icon_blue" data-lucide="user-round-plus"></i>
+                            <div class="txt btn">
+                                <h1>Cadastrar aluno</h1>
+                                <p>Adicionar novo aluno.</p>
+                            </div>
+                        </button>
+                        <button id="fichas">
+                            <i class="icon_red" data-lucide="file-pen"></i>
+                            <div class="txt btn">
+                                <h1>Gerenciar fichas</h1>
+                                <p>Edite fichas já existentes.</p>
+                            </div>
+                        </button>
+                    </div>
+                    <div id="lista_alunos">
+                        <div id="ttll">
+                            <i style="color: var(--cor-primaria);" data-lucide="file-text"></i>
+                            <h2>Fichas recentes</h2>
+                            <a href="ficha_semanal.html">
+                                <h3>Ver todas -></h3>
+                            </a>
+                        </div>
+                        <div id="indice">
+                            <h3 class="nome">Aluno</h3>
+                            <h3 class="meta">Objetivo</h3>
+                            <h3 class="data">Última atualização</h3>
+                            <h3 class="ações">Ações</h3>
+                        </div>
+                        <div id="alunos">
+                            <h3 class="nome">Lucas</h3>
+                            <h3 class="meta">Hipertrofia</h3>
+                            <h3 class="data">05/09/2026</h3>
+                            <div class="btns_list">
+                                <button id="imprimir"><i class="impressora" data-lucide="printer"></i></button>
+                                <button id="visu"><i class="olho" data-lucide="eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                   </main>
             </div>
-        </div>
-        <header>
-            <div id="ttlh"><h1> <span>|</span>Área do professor</h1></div>
-        </header>
-    </div>
 </body>
 </html>
