@@ -1,0 +1,60 @@
+:root{
+    /* TEMA CLARO */
+    --marca-vermelho: #D11D24;
+    --marca-azul: #392FA9;
+    --marca-branco: #FFFFFF;
+
+    --cor-primaria: #D11D24;
+    --cor-primaria-hover: #AA1820;
+    --cor-secundaria: #392FA9;
+
+    --cor-fundo: #F7F8FC;
+    --cor-card: #FFFFFF;
+    --cor-texto: #171923;
+    --cor-texto-suave: #626B7A;
+    --cor-borda: #DDE2EB;
+    --cor-texto-botao: #FFFFFF;
+}
+/* TEMA ESCURO */
+:root[data-theme="dark"] {
+    --cor-primaria: #F2555B;
+    --cor-primaria-hover: #FF7076;
+    --cor-secundaria: #A49BFF;
+
+    --cor-fundo: #0F1117;
+    --cor-card: #1A1E29;
+    --cor-texto: #F5F6FA;
+    --cor-texto-suave: #B5BCCA;
+    --cor-borda: #343A49;
+    --cor-texto-botao: #13151D;
+}
+body{
+    background-color:  var( --cor-fundo);
+}
+#theme {
+    color: var(--cor-texto);
+    background-color: var(--cor-card);
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    width: 50px;
+    height: 50px;
+    padding: 0;
+
+    border-radius: 50%;
+    border: none;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+    cursor: pointer;
+}
+#theme:hover{
+    color: var(--cor-card);
+    transition: color 0.5s ease;
+    background-color: var(--cor-texto);
+    transition: background-color 0.s ease;
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem vindo(a)</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/login.css">
+    <script>
+        const tema = localStorage.getItem("tema") || "dark";
+        document.documentElement.setAttribute("data-theme", tema);
+    </script>
+    <script src="../js/theme.js" defer></script>
+    <script type="module" src="../js/login.js"></script>
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+    <abbr title="Alterar tema">
+        <button type="button" id="theme">
+            <i data-lucide="sun"></i>
+        </button>
+    </abbr>
+
+    <main id="container">
+        <div id="ttl">
+            <h2 id="styllu">STYLLU</h2>
+            <h2 id="gym">ACADEMIA</h2>
+        </div>
+        <div id="sttl">
+            <h3>Bem Vindo(a)!</h3>
+        </div>
+        <button type="button" id="google">
+            <img
+                src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                alt="Logo do Google">
+            <p>Entrar com o google</p>
+        </button>
+        <hr id="linha">
+        <div id="inputs">
+            <h3>E-mail</h3>
+            <input type="text" id="email" placeholder="seuemail@exemplo.com">
+            <h3>Senha</h3>
+            <input type="password" id="senha" placeholder="••••••••">
+        </div>
+        <button type="button" id="confirm">Entrar</button>
+        <p id="cadastro">Não possui conta? <a href="cadastro_user.html">Cadastre-se aqui</a></p>
+    </main>
+
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
