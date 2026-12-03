@@ -1,6 +1,19 @@
+
 const botao = document.getElementById("theme");
 const html = document.documentElement;
 
+// Recupera o tema salvo ou utiliza o tema claro como padrão.
+function carregarTema() {
+    const temaSalvo = localStorage.getItem("tema");
+
+    const temaInicial = temaSalvo === "dark" ? "dark" : "light";
+
+    html.setAttribute("data-theme", temaInicial);
+
+    atualizarIcone();
+}
+
+// Atualiza o ícone do botão.
 function atualizarIcone() {
     if (!botao) return;
 
@@ -15,6 +28,7 @@ function atualizarIcone() {
     }
 }
 
+// Alterna entre os temas.
 if (botao) {
     botao.addEventListener("click", () => {
         const temaAtual = html.getAttribute("data-theme");
@@ -31,4 +45,6 @@ if (botao) {
     });
 }
 
-window.addEventListener("DOMContentLoaded", atualizarIcone);
+// Inicializa o tema quando a página estiver pronta.
+window.addEventListener("DOMContentLoaded", carregarTema);
+    

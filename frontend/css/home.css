@@ -125,7 +125,7 @@ header {
     color: var(--cor-fundo);
 }
 
-/* Card da lista */
+/* Card de fichas recentes */
 #lista_alunos {
     width: 100%;
     max-width: 950px;
@@ -152,7 +152,7 @@ header {
     text-decoration: none;
 }
 
-/* Colunas */
+/* Cabeçalho das três colunas */
 #lista_alunos #indice {
     width: 100%;
     margin-top: 10px;
@@ -164,10 +164,11 @@ header {
     display: grid;
     grid-template-columns: 2fr 1.2fr 1.4fr;
     align-items: center;
-    gap: 20px;
+    gap: 15px;
 }
 
-#indice > * {
+#lista_alunos #indice > * {
+    min-width: 0;
     font-size: 12px;
     font-weight: 600;
 }
@@ -181,64 +182,24 @@ header {
     display: grid;
     grid-template-columns: 2fr 1.2fr 1.4fr;
     align-items: center;
-    gap: 20px;
+    gap: 15px;
 
     border-bottom: 1px solid var(--cor-borda);
 }
 
-.ficha_item:last-child {
-    border-bottom: none;
+.ficha_item > * {
+    min-width: 0;
 }
 
 .ficha_item > h3 {
-    min-width: 0;
     font-size: 13px;
     font-weight: 400;
     color: var(--cor-texto);
     overflow-wrap: anywhere;
 }
 
-/* Botões das linhas */
-.ficha_item .btns_list {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-}
-
-.ficha_item .btns_list button {
-    width: 40px;
-    height: 34px;
-    padding: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    border-radius: 5px;
-    background-color: var(--cor-borda);
-}
-
-.ficha_item .btns_list button:first-child {
-    color: var(--cor-secundaria);
-}
-
-.ficha_item .btns_list button:last-child {
-    color: var(--cor-texto);
-}
-
-.ficha_item .btns_list button:first-child:hover {
-    background-color: var(--cor-secundaria);
-    color: var(--cor-card);
-}
-
-.ficha_item .btns_list button:last-child:hover {
-    background-color: var(--cor-texto);
-    color: var(--cor-texto-botao);
-}
-
-.ficha_item .btns_list svg {
-    width: 17px;
-    height: 17px;
+.ficha_item:last-child {
+    border-bottom: none;
 }
 
 /* Lista vazia */
@@ -276,9 +237,5 @@ header {
         grid-template-columns: 1fr;
         gap: 10px;
         padding: 15px;
-    }
-
-    .ficha_item .btns_list {
-        justify-content: flex-start;
     }
 }

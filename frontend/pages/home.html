@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,11 +11,14 @@
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/home.css">
     <link rel="stylesheet" href="../css/task_bar.css">
-
+    <link rel="stylesheet" href="../css/header.css">
     <script>
-        const tema = localStorage.getItem("tema") || "dark";
-        document.documentElement.setAttribute("data-theme", tema);
-    </script>
+    const temaSalvo = localStorage.getItem("tema");
+    document.documentElement.setAttribute(
+        "data-theme",
+        temaSalvo === "dark" ? "dark" : "light"
+    );
+</script>
 
     <script src="../js/theme.js" defer></script>
     <script src="../js/home.js" defer></script>
@@ -24,12 +28,14 @@
 
 <body>
 
+    <!-- BOTÃO DE TEMA -->
     <abbr title="Alterar tema">
         <button id="theme">
             <i data-lucide="sun"></i>
         </button>
     </abbr>
 
+    <!-- ESTRUTURA PRINCIPAL -->
     <div class="alin">
 
         <!-- MENU LATERAL -->
@@ -41,22 +47,23 @@
             </div>
 
             <div class="botoes_tsk">
-                <button id="home">
+
+                <button data-link="home.html">
                     <i class="icon_menu" data-lucide="home"></i>
                     <span>Início</span>
                 </button>
 
-                <button id="alunos_btn">
+                <button data-link="alunos.html">
                     <i class="icon_menu" data-lucide="user"></i>
                     <span>Alunos</span>
                 </button>
 
-                <button id="Fichas">
+                <button data-link="ficha_semanal.html">
                     <i class="icon_menu" data-lucide="file"></i>
                     <span>Fichas</span>
                 </button>
 
-                <button id="Lista_exerc">
+                <button data-link="Lista_exerc">
                     <i class="icon_menu" data-lucide="dumbbell"></i>
                     <span>Exercícios</span>
                 </button>
@@ -65,32 +72,40 @@
                     <i class="icon_menu" data-lucide="square-arrow-left-exit"></i>
                     <span>Sair</span>
                 </button>
-            </div>
 
+            </div>
         </div>
 
         <!-- ÁREA PRINCIPAL -->
         <div id="area_principal">
 
+            <!-- CABEÇALHO -->
             <header>
+
                 <div id="ttlh">
                     <h1>
-                        &nbsp;&nbsp;&nbsp;<span>|</span>Área do professor
+                        <span>|</span>Área do professor
                     </h1>
                 </div>
+
             </header>
 
+            <!-- CONTEÚDO DA HOME -->
             <main class="conteudo">
 
                 <div id="ttl">
                     <h1>Bem vindo(a), Professor!</h1>
-                    <h3>Gerencie alunos, crie fichas de treino e as imprima com facilidade.</h3>
+                    <h3>
+                        Gerencie alunos, crie fichas de treino e as imprima com facilidade.
+                    </h3>
                 </div>
 
+                <!-- BOTÕES PRINCIPAIS -->
                 <div class="botoes">
 
                     <button id="Nv_ficha">
                         <i class="icon_red" data-lucide="file-plus-corner"></i>
+
                         <div class="txt btn">
                             <h1>Nova Ficha</h1>
                             <p>Criar ficha de treino.</p>
@@ -99,38 +114,49 @@
 
                     <button id="Cad_aluno">
                         <i class="icon_blue" data-lucide="user-round-plus"></i>
+
                         <div class="txt btn">
-                            <h1>Cadastrar aluno</h1>
-                            <p>Adicionar novo aluno.</p>
+                            <h1>Alunos</h1>
+                            <p>Consultar a lista de alunos.</p>
                         </div>
                     </button>
 
                     <button id="fichas">
                         <i class="icon_red" data-lucide="file-pen"></i>
+
                         <div class="txt btn">
                             <h1>Gerenciar fichas</h1>
-                            <p>Edite fichas já existentes.</p>
+                            <p>Editar fichas já existentes.</p>
                         </div>
                     </button>
 
                 </div>
 
+                <!-- FICHAS RECENTES -->
                 <div id="lista_alunos">
 
                     <div id="ttll">
-                        <i style="color: var(--cor-primaria);" data-lucide="file-text"></i>
+
+                        <i
+                            style="color: var(--cor-primaria);"
+                            data-lucide="file-text">
+                        </i>
 
                         <h2>Fichas recentes</h2>
 
                         <a href="ficha_semanal.html">
                             <h3>Ver todas -></h3>
                         </a>
+
                     </div>
 
+                    <!-- COLUNAS -->
                     <div id="indice">
-                        <h3 class="nome">Aluno</h3>
-                        <h3 class="meta">Objetivo</h3>
-                        <h3 class="data">Última atualização</h3>
+
+                        <span class="nome">Aluno</span>
+                        <span class="meta">Objetivo</span>
+                        <span class="data">Última atualização</span>
+
                     </div>
 
                 </div>
@@ -141,10 +167,11 @@
 
     </div>
 
+    <!-- INICIALIZAÇÃO DOS ÍCONES -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             if (window.lucide) {
-                lucide.createIcons();
+                window.lucide.createIcons();
             }
         });
     </script>

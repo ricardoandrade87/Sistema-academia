@@ -1,11 +1,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
 
-
-/* =========================================================
-   CONFIGURAÇÕES GERAIS
-========================================================= */
-
+/* CONFIGURAÇÕES GERAIS */
 * {
     margin: 0;
     padding: 0;
@@ -17,19 +13,11 @@ button {
     cursor: pointer;
 }
 
-
-/* =========================================================
-   ESTRUTURA PRINCIPAL
-========================================================= */
-
+/* ESTRUTURA PRINCIPAL */
 .alin {
     display: grid;
-
-    /* Mantém a mesma largura da barra lateral da Home */
     grid-template-columns: 350px minmax(0, 1fr);
-
     grid-template-rows: 100px minmax(0, 1fr);
-
     min-height: 100vh;
 }
 
@@ -41,75 +29,30 @@ button {
 #area_principal {
     grid-column: 2;
     grid-row: 1 / 3;
-
     min-width: 0;
-
     display: flex;
     flex-direction: column;
 }
 
-
-/* =========================================================
-   CORREÇÃO DA LOGO DA BARRA LATERAL
-========================================================= */
-
-#ttlm {
-    width: 100%;
-    min-width: 0;
-
-    display: flex;
-    align-items: center;
-
-    white-space: nowrap;
-
-    overflow: visible;
-}
-
-#ttlm #styllu,
-#ttlm #gym {
-    flex-shrink: 0;
-    white-space: nowrap;
-    overflow: visible;
-}
-
-#ttlm #styllu {
-    margin-right: 8px;
-}
-
-#ttlm #gym {
-    display: block;
-    overflow: visible;
-}
-
-
-/* =========================================================
-   CABEÇALHO
-========================================================= */
-
+/* CABEÇALHO */
 header {
-    grid-column: 2;
-    grid-row: 1;
-
     height: 100px;
+    min-height: 100px;
     width: 100%;
-
     background-color: var(--cor-card);
     color: var(--cor-texto);
-
     border-bottom: 2px solid var(--cor-borda);
 }
 
 #ttlh {
     display: flex;
     align-items: center;
-
     width: 100%;
     height: 100%;
 }
 
 #ttlh h1 {
     padding-top: 0;
-
     font-size: 40px;
     font-weight: 700;
 }
@@ -118,33 +61,20 @@ header {
     color: var(--cor-primaria);
 }
 
-
-/* =========================================================
-   ÁREA DE CONTEÚDO
-========================================================= */
-
+/* ÁREA DE CONTEÚDO */
 .conteudo {
     width: 100%;
-
     padding: 30px;
-
     color: var(--cor-texto);
-
     overflow-x: hidden;
 }
 
-
-/* =========================================================
-   CABEÇALHO DA PÁGINA
-========================================================= */
-
+/* CABEÇALHO DA PÁGINA */
 .cabecalho_alunos {
     width: 100%;
-
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-
     gap: 30px;
 }
 
@@ -155,46 +85,31 @@ header {
 #ttl h1 {
     font-size: 50px;
     font-weight: bolder;
-
     margin-bottom: 5px;
 }
 
 #ttl h3 {
     font-size: 16px;
     font-weight: 400;
-
     color: var(--cor-texto-suave);
 }
 
-
-/* =========================================================
-   BOTÃO CADASTRAR ALUNO
-========================================================= */
-
+/* BOTÃO CADASTRAR ALUNO */
 #Cad_aluno {
     height: 52px;
-
     min-width: 190px;
-
     padding: 0 20px;
-
     margin-top: 4px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     gap: 9px;
-
     border: none;
     border-radius: 10px;
-
     background-color: var(--cor-secundaria);
     color: var(--cor-card);
-
     font-size: 14px;
     font-weight: 600;
-
     transition: 0.2s ease;
 }
 
@@ -207,34 +122,22 @@ header {
     opacity: 0.9;
 }
 
-
-/* =========================================================
-   CAMPO DE BUSCA
-========================================================= */
-
+/* CAMPO DE BUSCA */
 .area_busca {
     width: 100%;
-
     margin-top: 25px;
 }
 
 .campo_busca {
     width: 100%;
     height: 50px;
-
     display: flex;
     align-items: center;
-
     padding: 0 16px;
-
     background-color: var(--cor-card);
-
     border: 1px solid var(--cor-borda);
-
     border-radius: 10px;
-
     color: var(--cor-texto-suave);
-
     transition: border-color 0.2s ease;
 }
 
@@ -245,23 +148,17 @@ header {
 .campo_busca svg {
     width: 19px;
     height: 19px;
-
     flex-shrink: 0;
 }
 
 .campo_busca input {
     width: 100%;
     height: 100%;
-
     margin-left: 10px;
-
     border: none;
     outline: none;
-
     background: transparent;
-
     color: var(--cor-texto);
-
     font-size: 14px;
 }
 
@@ -269,39 +166,22 @@ header {
     color: var(--cor-texto-suave);
 }
 
-
-/* =========================================================
-   CARD DE ALUNOS
-========================================================= */
-
+/* CARD DE ALUNOS */
 #lista_alunos {
     width: 100%;
-
     margin-top: 25px;
-
     background-color: var(--cor-card);
-
     border: 1px solid var(--cor-borda);
-
     border-radius: 10px;
-
     color: var(--cor-texto);
-
     overflow: hidden;
 }
 
-
-/* =========================================================
-   CABEÇALHO DO CARD
-========================================================= */
-
+/* CABEÇALHO DO CARD */
 .cabecalho_lista {
     width: 100%;
-
     min-height: 68px;
-
     padding: 0 22px;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -310,14 +190,12 @@ header {
 .titulo_lista {
     display: flex;
     align-items: center;
-
     gap: 10px;
 }
 
 .titulo_lista svg {
     width: 21px;
     height: 21px;
-
     color: var(--cor-primaria);
 }
 
@@ -329,46 +207,27 @@ header {
 #contador_alunos {
     font-size: 13px;
     font-weight: 500;
-
     color: var(--cor-texto-suave);
 }
 
-
-/* =========================================================
-   CABEÇALHO DAS COLUNAS
-========================================================= */
-
+/* CABEÇALHO DAS COLUNAS */
 #indice {
     width: calc(100% - 40px);
-
     margin: 0 20px;
-
     min-height: 48px;
-
     padding: 0 18px;
-
     display: grid;
-
-    grid-template-columns:
-        2fr
-        1.2fr
-        1.4fr
-        100px;
-
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1.4fr) 100px;
     align-items: center;
-
     gap: 20px;
-
     background-color: var(--cor-borda);
-
     border-radius: 9px;
 }
 
 #indice span {
+    min-width: 0;
     font-size: 12px;
-
     font-weight: 600;
-
     color: var(--cor-texto);
 }
 
@@ -376,106 +235,75 @@ header {
     text-align: center;
 }
 
-
-/* =========================================================
-   LINHAS DOS ALUNOS
-========================================================= */
-
+/* LINHAS DOS ALUNOS */
 .aluno_item {
     width: calc(100% - 40px);
     min-height: 65px;
-
     margin: 0 20px;
     padding: 12px 18px;
-
     display: grid;
-
-    grid-template-columns:
-        2fr
-        1.2fr
-        1.4fr
-        100px;
-
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1.4fr) 100px;
     align-items: center;
     gap: 20px;
-
     border-bottom: 1px solid var(--cor-borda);
-}
-
-.aluno_item:last-child {
-    border-bottom: none;
-}
-
-.aluno_item > span {
-    min-width: 0;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--cor-texto);
+}
+
+.aluno_item > * {
+    min-width: 0;
     overflow-wrap: anywhere;
 }
 
-.aluno_item > div {
-    display: flex;
-    justify-content: center;
+.aluno_item:last-of-type {
+    border-bottom: none;
 }
 
-.aluno_item button {
-    padding: 8px 12px;
+/* AÇÕES DOS ALUNOS */
+.acoes_aluno,
+.aluno_item > div:last-child {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
 
+.acoes_aluno button,
+.aluno_item > div:last-child button {
+    padding: 8px 12px;
     border: none;
     border-radius: 7px;
-
     background-color: #dc3545;
     color: white;
-
-    font-size: 12px;
     font-weight: 600;
 }
 
-.aluno_item button:hover {
+.acoes_aluno button:hover,
+.aluno_item > div:last-child button:hover {
     opacity: 0.85;
 }
 
-
-/* =========================================================
-   LISTA VAZIA
-========================================================= */
-
+/* LISTA VAZIA */
 #lista_vazia {
     width: 100%;
-
     min-height: 300px;
-
     padding: 40px 25px;
-
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
     justify-content: center;
-
     text-align: center;
 }
-
-
-/* =========================================================
-   ÍCONE DO ESTADO VAZIO
-========================================================= */
 
 .icone_vazio {
     width: 56px;
     height: 56px;
-
     margin-bottom: 15px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border-radius: 50%;
-
     background-color: var(--cor-borda);
-
     color: var(--cor-texto-suave);
 }
 
@@ -484,59 +312,34 @@ header {
     height: 26px;
 }
 
-
-/* =========================================================
-   TEXTO DO ESTADO VAZIO
-========================================================= */
-
 #lista_vazia h2 {
     font-size: 19px;
-
     font-weight: 600;
-
     margin-bottom: 8px;
 }
 
 #lista_vazia p {
     max-width: 450px;
-
     font-size: 14px;
-
     line-height: 1.5;
-
     color: var(--cor-texto-suave);
-
     margin-bottom: 20px;
 }
 
-
-/* =========================================================
-   BOTÃO DO ESTADO VAZIO
-========================================================= */
-
+/* BOTÃO DO ESTADO VAZIO */
 #Cad_aluno_vazio {
     height: 44px;
-
     padding: 0 18px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     gap: 8px;
-
     border: none;
-
     border-radius: 8px;
-
     background-color: var(--cor-secundaria);
-
     color: var(--cor-card);
-
     font-size: 13px;
-
     font-weight: 600;
-
     transition: 0.2s ease;
 }
 
@@ -549,13 +352,8 @@ header {
     opacity: 0.9;
 }
 
-
-/* =========================================================
-   RESPONSIVIDADE
-========================================================= */
-
+/* RESPONSIVIDADE - TABLETS */
 @media (max-width: 1100px) {
-
     .alin {
         grid-template-columns: 300px minmax(0, 1fr);
     }
@@ -568,25 +366,15 @@ header {
         font-size: 44px;
     }
 
-    #indice {
-        grid-template-columns:
-            1.8fr
-            1.1fr
-            1.3fr
-            90px;
-
-        gap: 12px;
-
+    #indice,
     .aluno_item {
-    grid-template-columns: 1.8fr 1.1fr 1.3fr 90px;
-    gap: 12px;
-        }
+        grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.1fr) minmax(0, 1.3fr) 90px;
+        gap: 12px;
     }
 }
 
-
+/* RESPONSIVIDADE - TELAS MENORES */
 @media (max-width: 850px) {
-
     .alin {
         grid-template-columns: 250px minmax(0, 1fr);
     }
@@ -607,33 +395,21 @@ header {
         min-width: 160px;
     }
 
-    #indice {
-        grid-template-columns:
-            1.6fr
-            1fr
-            1.2fr
-            80px;
-
+    #indice,
+    .aluno_item {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.2fr) 80px;
         gap: 8px;
-
         padding: 0 12px;
+    }
 
     .aluno_item {
-        grid-template-columns: 
-            1.6fr
-            1fr 
-            1.2fr 
-            80px;
-    gap: 8px;
-
-    padding: 12px;
-        }
+        padding-top: 12px;
+        padding-bottom: 12px;
     }
 }
 
-
+/* RESPONSIVIDADE - CELULARES */
 @media (max-width: 650px) {
-
     .alin {
         display: block;
     }
@@ -648,6 +424,7 @@ header {
 
     header {
         height: 80px;
+        min-height: 80px;
     }
 
     #ttlh h1 {
@@ -681,17 +458,18 @@ header {
 
     #lista_vazia {
         min-height: 270px;
+    }
 
     .aluno_item {
-    width: calc(100% - 30px);
-    margin: 0 15px;
-    grid-template-columns: 1fr;
-    gap: 10px;
-    padding: 15px;
-        }
+        width: calc(100% - 30px);
+        margin: 0 15px;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 15px;
+    }
 
-    .aluno_item > div {
+    .acoes_aluno,
+    .aluno_item > div:last-child {
         justify-content: flex-start;
-        }
     }
 }

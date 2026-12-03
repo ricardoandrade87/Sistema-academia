@@ -10,6 +10,8 @@
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/task_bar.css">
     <link rel="stylesheet" href="../css/alunos.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/cadastro_aluno.css">
 
     <script src="../js/theme.js" defer></script>
     <script src="../js/alunos.js" defer></script>
@@ -55,17 +57,14 @@
 
             <div class="botoes_tsk">
 
-                <button id="home">
-                    <i class="icon_menu" data-lucide="home"></i>
-                    <span>Início</span>
-                </button>
+                <button data-link="home.html"> <i class="icon_menu" data-lucide="home"></i><span>Início</span></button>
 
-                <button id="alunos_btn">
+                <button data-link="alunos.html">
                     <i class="icon_menu" data-lucide="user"></i>
                     <span>Alunos</span>
                 </button>
 
-                <button id="Fichas">
+                 <button data-link="ficha_semanal.html"> 
                     <i class="icon_menu" data-lucide="file"></i>
                     <span>Fichas</span>
                 </button>
@@ -97,15 +96,33 @@
                 <div id="ttlh">
 
                     <h1>
-                        &nbsp;&nbsp;&nbsp;
-                        <span>|</span>
-                        Alunos
+                        <span>|</span>Alunos
                     </h1>
 
                 </div>
 
             </header>
 
+            <!-- =========================
+                 tela de cadastro
+            ========================== -->
+            <div id="tela">
+                <main id="container">
+                    <button id="fechar">Sair</button>
+                    <h1 id="ttlc">Cadastrar aluno</h1>
+                    <div id="inputs">
+                        <h3 class="sttlc">Nome</h3>
+                        <input id="nome" type="text" placeholder="Digite o nome do aluno">
+                        <h3 class="sttlc">Data de nascimento:</h3>
+                        <input id="nasc" type="date">
+                        <h3 class="sttlc">Altura:</h3>
+                        <input id="alt" type="number" step="0.01" min="0">
+                        <h3 class="sttlc">Peso:</h3>
+                        <input id="peso" type="number" step="0.01" min="0">
+                    </div>
+                    <button id="confirm">Cadastrar</button>
+                </main>
+            </div>
 
             <!-- =========================
                  CONTEÚDO
@@ -130,7 +147,7 @@
 
                     <!-- BOTÃO CADASTRAR -->
 
-                    <button id="Cad_aluno">
+                    <button class="cadastro" id="Cad_aluno">
 
                         <i data-lucide="user-round-plus"></i>
 
@@ -233,7 +250,7 @@
                         </p>
 
 
-                        <button id="Cad_aluno_vazio">
+                        <button class="cadastro" id="Cad_aluno_vazio">
 
                             <i data-lucide="user-round-plus"></i>
 

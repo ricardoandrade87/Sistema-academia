@@ -1,35 +1,27 @@
-
 document.addEventListener("DOMContentLoaded", () => {
+    const btnSair = document.getElementById("sair");//botão de logout
+    const btns  = document.querySelectorAll("[ data-link]");//demais botões
 
-    // Navegação da barra lateral
-    const paginas = {
-        home: "home.html",
-        alunos_btn: "alunos.html",
-        Fichas: "ficha_semanal.html"
-    };
-
-    Object.entries(paginas).forEach(([id, destino]) => {
-        const botao = document.getElementById(id);
-
-        if (botao) {
-            botao.addEventListener("click", () => {
-                window.location.href = destino;
-            });
+    btns.forEach(link =>{
+        if(window.location.pathname.endsWith("/"+ link.dataset.link)){
+            link.disabled = true;
+            return;
         }
-    });
+        link.addEventListener("click", () => {
+            console.log("click")
+            window.location.href = link.dataset.link
+        })
+    })
 
-    // Botão Sair
-    const btnSair = document.getElementById("sair");
+
 
     if (btnSair) {
         btnSair.addEventListener("click", () => {
-            if (!window.confirm("Deseja realmente sair?")) {
+            if(!window.confirm("Deseja realmente sair?")){
                 return;
             }
-
             localStorage.removeItem("professorLogado");
             window.location.href = "login.html";
         });
     }
-
 });
