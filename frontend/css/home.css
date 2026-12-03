@@ -1,107 +1,134 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap'); /*fontes*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Configurações gerais */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Inter', sans-serif;;
-    button{
-        cursor: pointer;
-    }
+    font-family: 'Inter', sans-serif;
 }
-.alin{
+
+button {
+    cursor: pointer;
+}
+
+/* Estrutura principal */
+.alin {
     display: grid;
-    grid-template-columns: 350px 1fr;
+    grid-template-columns: 350px minmax(0, 1fr);
     grid-template-rows: 100px 1fr;
     min-height: 100vh;
-    
 }
-#menu{
+
+#menu {
     grid-column: 1;
     grid-row: 1 / 3;
 }
-.area_principal{
+
+#area_principal {
+    grid-column: 2;
+    grid-row: 1 / 3;
     display: flex;
     flex-direction: column;
-    flex: 1;
     min-width: 0;
 }
-header{
-    grid-column: 2;
-    grid-row: 1;
+
+header {
     height: 100px;
-    min-height: 10px;
+    min-height: 100px;
     width: 100%;
     background-color: var(--cor-card);
     color: var(--cor-texto);
     border-bottom: 2px solid var(--cor-borda);
 }
-#ttlh{
+
+#ttlh {
     display: flex;
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    h1{
-        padding-top: 25px;
-        font-size: 40px;
-        gap: 5px;
-        span{
-            color: var(--cor-primaria);
-        }
-    }
 }
-.conteudo{
-    grid-column: 2;
-    grid-row: 2;
+
+#ttlh h1 {
+    padding-top: 25px;
+    font-size: 40px;
+}
+
+#ttlh h1 span {
+    color: var(--cor-primaria);
+}
+
+/* Conteúdo */
+.conteudo {
     padding: 30px;
+    min-width: 0;
 }
-#ttl{
+
+#ttl {
     color: var(--cor-texto);
-    h1{
-        font-size: 50px;
-        font-weight: bolder;
-        margin-bottom: 5px;
-    }
-    h3{
-        font-weight: lighter;
-    }
 }
-.botoes{
+
+#ttl h1 {
+    font-size: 50px;
+    font-weight: bolder;
+    margin-bottom: 5px;
+}
+
+#ttl h3 {
+    font-weight: lighter;
+}
+
+/* Botões principais */
+.botoes {
     margin-top: 20px;
     display: flex;
     justify-content: start;
     gap: 25px;
-    button{
-        border: none;
-        border-radius: 20px;
-        height: 125px;
-        width: 250px;
-        font-weight: bolder;
-        color: var(--cor-texto);
-        background-color: var(--cor-card);
-        .icon_red{
-            color: var(--cor-primaria);
-        }
-        .icon_blue{
-            color: var(--cor-secundaria);
-        }
-    }
-    #Nv_ficha:hover, #fichas:hover{
-        background-color: var(--cor-primaria);
-        color: var(--cor-fundo);
-        .icon_red{
-            color: var(--cor-fundo);
-        }
-    }
-    #Cad_aluno:hover{
-        background-color: var(--cor-secundaria);
-        color: var(--cor-fundo);
-        .icon_blue{
-            color: var(--cor-fundo);
-        }
-    }
 }
-#lista_alunos{
-    width: 950px;
+
+.botoes button {
+    border: none;
+    border-radius: 20px;
+    height: 125px;
+    width: 250px;
+    font-weight: bolder;
+    color: var(--cor-texto);
+    background-color: var(--cor-card);
+}
+
+.botoes .icon_red {
+    color: var(--cor-primaria);
+}
+
+.botoes .icon_blue {
+    color: var(--cor-secundaria);
+}
+
+.botoes #Nv_ficha:hover,
+.botoes #fichas:hover {
+    background-color: var(--cor-primaria);
+    color: var(--cor-fundo);
+}
+
+.botoes #Nv_ficha:hover .icon_red,
+.botoes #fichas:hover .icon_red {
+    color: var(--cor-fundo);
+}
+
+.botoes #Cad_aluno:hover {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-fundo);
+}
+
+.botoes #Cad_aluno:hover .icon_blue {
+    color: var(--cor-fundo);
+}
+
+/* Card da lista */
+#lista_alunos {
+    width: 100%;
+    max-width: 950px;
     margin-top: 30px;
     background-color: var(--cor-card);
     border: 1px solid var(--cor-borda);
@@ -110,61 +137,148 @@ header{
     color: var(--cor-texto);
     display: flex;
     flex-direction: column;
-    #ttll{
-        display: flex;
-        align-items: center;
+}
+
+/* Cabeçalho da lista */
+#lista_alunos #ttll {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#lista_alunos #ttll a {
+    color: var(--cor-primaria);
+    margin-left: auto;
+    text-decoration: none;
+}
+
+/* Colunas */
+#lista_alunos #indice {
+    width: 100%;
+    margin-top: 10px;
+    min-height: 48px;
+    padding: 0 18px;
+    background-color: var(--cor-borda);
+    border-radius: 10px;
+
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1.4fr;
+    align-items: center;
+    gap: 20px;
+}
+
+#indice > * {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Linhas geradas pelo JavaScript */
+.ficha_item {
+    width: 100%;
+    min-height: 65px;
+    padding: 12px 18px;
+
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1.4fr;
+    align-items: center;
+    gap: 20px;
+
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.ficha_item:last-child {
+    border-bottom: none;
+}
+
+.ficha_item > h3 {
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--cor-texto);
+    overflow-wrap: anywhere;
+}
+
+/* Botões das linhas */
+.ficha_item .btns_list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.ficha_item .btns_list button {
+    width: 40px;
+    height: 34px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--cor-borda);
+}
+
+.ficha_item .btns_list button:first-child {
+    color: var(--cor-secundaria);
+}
+
+.ficha_item .btns_list button:last-child {
+    color: var(--cor-texto);
+}
+
+.ficha_item .btns_list button:first-child:hover {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-card);
+}
+
+.ficha_item .btns_list button:last-child:hover {
+    background-color: var(--cor-texto);
+    color: var(--cor-texto-botao);
+}
+
+.ficha_item .btns_list svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* Lista vazia */
+.ficha_vazia {
+    padding: 25px 10px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--cor-texto-suave);
+}
+
+/* Responsividade */
+@media (max-width: 1100px) {
+    #lista_alunos #indice,
+    .ficha_item {
+        grid-template-columns: 1.8fr 1.1fr 1.3fr;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 850px) {
+    #lista_alunos #indice,
+    .ficha_item {
+        grid-template-columns: 1.6fr 1fr 1.2fr;
+        gap: 8px;
+        padding: 12px;
+    }
+}
+
+@media (max-width: 650px) {
+    #lista_alunos #indice {
+        display: none;
+    }
+
+    .ficha_item {
+        grid-template-columns: 1fr;
         gap: 10px;
-        a{
-            color: var(--cor-primaria);
-            margin-left: auto;
-            text-decoration: none;
-        }
+        padding: 15px;
     }
-    #indice{
-        margin-top: 10px;
-        background-color: var(--cor-borda);
-        border-radius: 10px;
-        padding: 10px 20px 10px 20px;
-        display: flex;
-        gap: 150px;
-        
-    }
-     #alunos{
-        margin-top: 10px;
-        border-radius: 10px;
-        padding: 0px 20px;
-        display: flex;
-        gap: 150px;
-        .btns_list{
-            display: flex;
-            gap: 5px;
-            margin-top: -2px;
-            margin-left: 22px;
-            button{
-            padding-top: 1.5px;
-            border: none;
-            width: 40px;
-            border-radius: 5px;
-            background-color: var(--cor-borda);
-            .impressora{
-                color: var(--cor-secundaria);
-            }
-            .olho{
-                color: var(--cor-texto);
-            }
-            }
-            #imprimir:hover{
-                background-color: var(--cor-secundaria);
-                .impressora{
-                    color: var(--cor-card);
-                }
-            }
-            #visu:hover{
-                background-color: var(--cor-texto);
-                .olho{
-                    color: var(--cor-texto-botao);
-                }
-            }
-        }
+
+    .ficha_item .btns_list {
+        justify-content: flex-start;
     }
 }

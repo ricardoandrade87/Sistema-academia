@@ -111,6 +111,26 @@ def listar_fichas_por_aluno(aluno_id: int) -> List[FichaTreino]:
     return [FichaTreino.from_row(row) for row in rows]
 
 
+def listar_todas_as_fichas() -> List[dict]:
+    with closing(get_db_connection()) as conn:
+        rows = conn.execute(
+            """
+            SELECT
+                f.id,
+                f.aluno_id,
+                f.nome,
+                f.dia_semana,
+                f.observacoes,
+                a.nome AS aluno_nome,
+                a.data_cadastro
+            FROM fichas_treino f
+            INNER JOIN alunos a ON a.id = f.aluno_id
+            ORDER BY f.id DESC;
+            """
+        ).fetchall()
+
+    return [dict(row) for row in rows]
+
 def buscar_ficha_por_id(ficha_id: int) -> FichaTreino:
     with closing(get_db_connection()) as conn:
         return _garantir_ficha_existe(conn, ficha_id)

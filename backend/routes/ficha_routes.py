@@ -8,6 +8,7 @@ from services.ficha_service import (
     criar_ficha,
     listar_exercicios_da_ficha,
     listar_fichas_por_aluno,
+    listar_todas_as_fichas,
     remover_exercicio_da_ficha,
     remover_ficha,
 )
@@ -46,6 +47,10 @@ def post_ficha():
         mensagem = str(exc)
         return jsonify({"erro": mensagem}), _status_por_erro(mensagem, 400)
 
+@ficha_bp.get("")
+def get_todas_fichas():
+    fichas = listar_todas_as_fichas()
+    return jsonify(fichas), 200
 
 @ficha_bp.get("/aluno/<int:aluno_id>")
 def get_fichas_aluno(aluno_id: int):

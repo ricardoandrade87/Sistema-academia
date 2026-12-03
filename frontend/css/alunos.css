@@ -378,6 +378,65 @@ header {
 
 
 /* =========================================================
+   LINHAS DOS ALUNOS
+========================================================= */
+
+.aluno_item {
+    width: calc(100% - 40px);
+    min-height: 65px;
+
+    margin: 0 20px;
+    padding: 12px 18px;
+
+    display: grid;
+
+    grid-template-columns:
+        2fr
+        1.2fr
+        1.4fr
+        100px;
+
+    align-items: center;
+    gap: 20px;
+
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.aluno_item:last-child {
+    border-bottom: none;
+}
+
+.aluno_item > span {
+    min-width: 0;
+    font-size: 13px;
+    color: var(--cor-texto);
+    overflow-wrap: anywhere;
+}
+
+.aluno_item > div {
+    display: flex;
+    justify-content: center;
+}
+
+.aluno_item button {
+    padding: 8px 12px;
+
+    border: none;
+    border-radius: 7px;
+
+    background-color: #dc3545;
+    color: white;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.aluno_item button:hover {
+    opacity: 0.85;
+}
+
+
+/* =========================================================
    LISTA VAZIA
 ========================================================= */
 
@@ -517,6 +576,11 @@ header {
             90px;
 
         gap: 12px;
+
+    .aluno_item {
+    grid-template-columns: 1.8fr 1.1fr 1.3fr 90px;
+    gap: 12px;
+        }
     }
 }
 
@@ -553,6 +617,17 @@ header {
         gap: 8px;
 
         padding: 0 12px;
+
+    .aluno_item {
+        grid-template-columns: 
+            1.6fr
+            1fr 
+            1.2fr 
+            80px;
+    gap: 8px;
+
+    padding: 12px;
+        }
     }
 }
 
@@ -606,5 +681,17 @@ header {
 
     #lista_vazia {
         min-height: 270px;
+
+    .aluno_item {
+    width: calc(100% - 30px);
+    margin: 0 15px;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 15px;
+        }
+
+    .aluno_item > div {
+        justify-content: flex-start;
+        }
     }
 }
