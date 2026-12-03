@@ -16,7 +16,7 @@ def _validar_e_normalizar_dados(
     peso: Optional[float] = None,
     altura: Optional[float] = None,
     telefone: Optional[str] = None,
-    data_matricula: Optional[str] = None,
+    data_cadastro: Optional[str] = None,
     exigir_campos_obrigatorios: bool = True,
 ) -> dict:
     nome_limpo = (nome or "").strip() if nome is not None else ""
@@ -49,8 +49,8 @@ def _validar_e_normalizar_dados(
             raise AlunoServiceError("Altura inválida. Informe um valor válido.")
 
     cadastro_final = (
-        (data_matricula or "").strip()
-        if data_matricula is not None and str(data_matricula).strip() != ""
+        (data_cadastro or "").strip()
+        if data_cadastro is not None and str(data_cadastro).strip() != ""
         else date.today().isoformat()
     )
 
@@ -60,7 +60,7 @@ def _validar_e_normalizar_dados(
         "peso": peso_convertido,
         "altura": altura_convertida,
         "telefone": telefone_final,
-        "data_matricula": cadastro_final,
+        "data_cadastro": cadastro_final,
     }
 
 
@@ -70,7 +70,7 @@ def cadastrar_aluno(
     peso: Optional[float] = None,
     altura: Optional[float] = None,
     telefone: Optional[str] = None,
-    data_matricula: Optional[str] = None,
+    data_cadastro: Optional[str] = None,
 ) -> Aluno:
     dados = _validar_e_normalizar_dados(
         nome=nome,
@@ -78,14 +78,14 @@ def cadastrar_aluno(
         peso=peso,
         altura=altura,
         telefone=telefone,
-        data_matricula=data_matricula,
+        data_cadastro=data_cadastro,
         exigir_campos_obrigatorios=True,
     )
 
     with closing(get_db_connection()) as conn:
         cursor = conn.execute(
             """
-            INSERT INTO alunos (nome, data_nascimento, peso, altura, telefone, data_matricula)
+            INSERT INTO alunos (nome, data_nascimento, peso, altura, telefone, data_cadastro)
             VALUES (?, ?, ?, ?, ?, ?);
             """,
             (
@@ -94,7 +94,7 @@ def cadastrar_aluno(
                 dados["peso"],
                 dados["altura"],
                 dados["telefone"],
-                dados["data_matricula"],
+                dados["data_cadastro"],
             ),
         )
         conn.commit()
@@ -102,7 +102,7 @@ def cadastrar_aluno(
 
         row = conn.execute(
             """
-            SELECT id, nome, data_nascimento, peso, altura, telefone, data_matricula
+            SELECT id, nome, data_nascimento, peso, altura, telefone, data_cadastro
             FROM alunos
             WHERE id = ?;
             """,
@@ -119,7 +119,7 @@ def listar_alunos() -> List[Aluno]:
     with closing(get_db_connection()) as conn:
         rows = conn.execute(
             """
-            SELECT id, nome, data_nascimento, peso, altura, telefone, data_matricula
+            SELECT id, nome, data_nascimento, peso, altura, telefone, data_cadastro
             FROM alunos
             ORDER BY nome ASC, id ASC;
             """
@@ -132,7 +132,7 @@ def buscar_aluno_por_id(aluno_id: int) -> Aluno:
     with closing(get_db_connection()) as conn:
         row = conn.execute(
             """
-            SELECT id, nome, data_nascimento, peso, altura, telefone, data_matricula
+            SELECT id, nome, data_nascimento, peso, altura, telefone, data_cadastro
             FROM alunos
             WHERE id = ?;
             """,
@@ -145,50 +145,96 @@ def buscar_aluno_por_id(aluno_id: int) -> Aluno:
     return Aluno.from_row(row)
 
 
-def atualizar_aluno(
-    aluno_id: int,
-    nome: str,
-    data_nascimento: str,
-    peso: Optional[float] = None,
-    altura: Optional[float] = None,
-    telefone: Optional[str] = None,
-    data_matricula: Optional[str] = None,
-) -> Aluno:
-    dados = _validar_e_normalizar_dados(
-        nome=nome,
-        data_nascimento=data_nascimento,
-        peso=peso,
-        altura=altura,
-        telefone=telefone,
-        data_matricula=data_matricula,
-        exigir_campos_obrigatorios=True,
-    )
+
+def patch_atualizar_aluno(aluno_id: int, dados: dict) -> Aluno:
+    if not isinstance(dados, dict) or not dados:
+        raise AlunoServiceError("Informe pelo menos um campo para atualizar.")
+
+    campos_permitidos = {
+        "nome",
+        "data_nascimento",
+        "peso",
+        "altura",
+        "telefone",
+    }
+
+    # Ignora campos que não fazem parte da atualização permitida.
+    dados = {
+        campo: valor
+        for campo, valor in dados.items()
+        if campo in campos_permitidos
+    }
+
+    if not dados:
+        raise AlunoServiceError("Nenhum campo válido foi informado.")
 
     with closing(get_db_connection()) as conn:
-        cursor = conn.execute(
+        aluno_atual = conn.execute(
             """
-            UPDATE alunos
-            SET nome = ?, data_nascimento = ?, peso = ?, altura = ?, telefone = ?, data_matricula = ?
+            SELECT id, nome, data_nascimento, peso, altura, telefone, data_cadastro
+            FROM alunos
             WHERE id = ?;
             """,
-            (
-                dados["nome"],
-                dados["data_nascimento"],
-                dados["peso"],
-                dados["altura"],
-                dados["telefone"],
-                dados["data_matricula"],
-                aluno_id,
-            ),
+            (aluno_id,),
+        ).fetchone()
+
+        if aluno_atual is None:
+            raise AlunoServiceError(
+                f"Aluno com ID {aluno_id} não encontrado."
+            )
+
+        # Mantém os valores atuais dos campos não enviados.
+        dados_completos = {
+            "nome": aluno_atual["nome"],
+            "data_nascimento": aluno_atual["data_nascimento"],
+            "peso": aluno_atual["peso"],
+            "altura": aluno_atual["altura"],
+            "telefone": aluno_atual["telefone"],
+            "data_cadastro": aluno_atual["data_cadastro"],
+        }
+
+        dados_completos.update(dados)
+
+        dados_normalizados = _validar_e_normalizar_dados(
+            nome=dados_completos["nome"],
+            data_nascimento=dados_completos["data_nascimento"],
+            peso=dados_completos["peso"],
+            altura=dados_completos["altura"],
+            telefone=dados_completos["telefone"],
+            data_cadastro=dados_completos["data_cadastro"],
+            exigir_campos_obrigatorios=True,
+        )
+
+        # Atualiza somente os campos que foram enviados.
+        campos_sql = {
+            "nome": dados_normalizados["nome"],
+            "data_nascimento": dados_normalizados["data_nascimento"],
+            "peso": dados_normalizados["peso"],
+            "altura": dados_normalizados["altura"],
+            "telefone": dados_normalizados["telefone"],
+        }
+
+        campos_atualizar = [
+            campo for campo in dados if campo in campos_permitidos
+        ]
+
+        atribuicoes = ", ".join(
+            f"{campo} = ?" for campo in campos_atualizar
+        )
+
+        valores = [
+            campos_sql[campo] for campo in campos_atualizar
+        ]
+
+        conn.execute(
+            f"UPDATE alunos SET {atribuicoes} WHERE id = ?;",
+            (*valores, aluno_id),
         )
         conn.commit()
 
-        if cursor.rowcount == 0:
-            raise AlunoServiceError(f"Aluno com ID {aluno_id} não encontrado.")
-
         row = conn.execute(
             """
-            SELECT id, nome, data_nascimento, peso, altura, telefone, data_matricula
+            SELECT id, nome, data_nascimento, peso, altura, telefone, data_cadastro
             FROM alunos
             WHERE id = ?;
             """,
@@ -196,15 +242,45 @@ def atualizar_aluno(
         ).fetchone()
 
     if row is None:
-        raise AlunoServiceError(f"Aluno com ID {aluno_id} não encontrado.")
+        raise AlunoServiceError(
+            f"Aluno com ID {aluno_id} não encontrado."
+        )
 
     return Aluno.from_row(row)
 
-
 def remover_aluno(aluno_id: int) -> None:
     with closing(get_db_connection()) as conn:
-        cursor = conn.execute("DELETE FROM alunos WHERE id = ?;", (aluno_id,))
-        conn.commit()
+        aluno = conn.execute(
+            "SELECT id FROM alunos WHERE id = ?;",
+            (aluno_id,),
+        ).fetchone()
 
-        if cursor.rowcount == 0:
-            raise AlunoServiceError(f"Aluno com ID {aluno_id} não encontrado.")
+        if aluno is None:
+            raise AlunoServiceError(
+                f"Aluno com ID {aluno_id} não encontrado."
+            )
+
+        # Remove os exercícios associados às fichas do aluno.
+        conn.execute(
+            """
+            DELETE FROM ficha_exercicios
+            WHERE ficha_treino_id IN (
+                SELECT id FROM fichas_treino WHERE aluno_id = ?
+            );
+            """,
+            (aluno_id,),
+        )
+
+        # Remove as fichas do aluno.
+        conn.execute(
+            "DELETE FROM fichas_treino WHERE aluno_id = ?;",
+            (aluno_id,),
+        )
+
+        # Por último, remove o aluno.
+        conn.execute(
+            "DELETE FROM alunos WHERE id = ?;",
+            (aluno_id,),
+        )
+
+        conn.commit()

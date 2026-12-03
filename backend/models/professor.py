@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from sqlite3 import Row
 from typing import Optional
 
@@ -6,7 +6,7 @@ from typing import Optional
 @dataclass
 class Professor:
     email: str
-    senha_hash: str
+    senha_hash: str = field(repr=False)
     id: Optional[int] = None
 
     @classmethod

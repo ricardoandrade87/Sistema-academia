@@ -3,7 +3,7 @@ from flask import Blueprint, jsonify, request
 
 from services.aluno_service import (
     AlunoServiceError,
-    atualizar_aluno,
+    patch_atualizar_aluno,
     buscar_aluno_por_id,
     cadastrar_aluno,
     listar_alunos,
@@ -42,7 +42,7 @@ def post_aluno():
             peso=dados.get("peso"),
             altura=dados.get("altura"),
             telefone=dados.get("telefone"),
-            data_matricula=dados.get("data_matricula"),
+            data_cadastro=dados.get("data_cadastro"),
         )
         return jsonify({
             "mensagem": "Aluno cadastrado com sucesso.",
@@ -52,26 +52,31 @@ def post_aluno():
         return jsonify({"erro": str(exc)}), 400
 
 
-@aluno_bp.put("/<int:aluno_id>")
-def put_aluno(aluno_id: int):
-    dados = request.get_json(silent=True) or {}
+
+@aluno_bp.patch("/<int:aluno_id>")
+def patch_aluno(aluno_id: int):
+    dados = request.get_json(silent=True)
+
+    if not isinstance(dados, dict):
+        return jsonify({
+            "erro": "O corpo da requisição deve ser um objeto JSON."
+        }), 400
 
     try:
-        aluno = atualizar_aluno(
+        aluno = patch_atualizar_aluno(
             aluno_id=aluno_id,
-            nome=dados.get("nome"),
-            data_nascimento=dados.get("data_nascimento"),
-            peso=dados.get("peso"),
-            altura=dados.get("altura"),
-            telefone=dados.get("telefone"),
+            dados=dados,
         )
+
         return jsonify({
             "mensagem": "Aluno atualizado com sucesso.",
             "aluno": aluno.to_dict(),
         }), 200
+
     except AlunoServiceError as exc:
         mensagem = str(exc)
         status = 404 if "não encontrado" in mensagem.lower() else 400
+
         return jsonify({"erro": mensagem}), status
 
 

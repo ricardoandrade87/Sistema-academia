@@ -6,10 +6,10 @@ from sqlite3 import Row
 class Aluno:
     nome: str
     data_nascimento: str
-    altura: float
-    peso: float
-    data_matricula: str
-    telefone: str
+    data_cadastro: str
+    altura: Optional[float] = None
+    peso: Optional[float] = None
+    telefone: Optional[str] = None
     id: Optional[int] = None
 
     @classmethod
@@ -20,7 +20,7 @@ class Aluno:
             data_nascimento=row["data_nascimento"],
             altura=row["altura"],
             peso=row["peso"],
-            data_matricula=row["data_matricula"],
+            data_cadastro=row["data_cadastro"],
             telefone=row["telefone"]
        
         )
@@ -32,7 +32,7 @@ class Aluno:
             "data_nascimento": self.data_nascimento,
             "altura": self.altura,
             "peso": self.peso,
-            "data_matricula": self.data_matricula,
+            "data_cadastro": self.data_cadastro,
             "telefone": self.telefone
             
         }

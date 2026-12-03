@@ -121,7 +121,12 @@ def get_exercicio(exercicio_id: int):
 
 @exercicio_bp.post("")
 def post_exercicio():
-    dados = request.get_json(silent=True) or {}
+    dados = request.get_json(silent=True)
+
+    if not isinstance(dados, dict):
+        return jsonify({
+        "erro": "O corpo da requisição deve ser um objeto JSON."
+    }), 400
 
     try:
         exercicio = _criar_exercicio(
