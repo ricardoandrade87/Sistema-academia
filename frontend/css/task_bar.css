@@ -17,6 +17,7 @@
         width: 250px;
         background-color: var(--cor-card);
         color: var(--cor-texto);
+        background-color: #00000000;
         border: none;
         cursor: pointer;
         span{
@@ -24,13 +25,21 @@
             left: 95px;
             margin-top: -13px;
         } 
-    }
-    button:hover{
+        &:hover{
             border-radius: 10px;
             background-color: var(--cor-primaria);
             color: white;
         }
+        &:disabled{
+            background-color: var(--cor-card);
+            color: var(--cor-primaria);
+            &:hover{
+            cursor: default;
+             }
+        }
+    }
 }
+
 #ttlm{
     display: flex;
     gap: 5px;

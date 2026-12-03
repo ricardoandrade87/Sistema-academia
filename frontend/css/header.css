@@ -1,0 +1,33 @@
+header {
+    grid-column: 2;
+    grid-row: 1;
+
+    height: 100px;
+    width: 100%;
+
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
+
+    border-bottom: 2px solid var(--cor-borda);
+}
+
+#ttlh {
+    margin-left: 15px;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: 100%;
+}
+
+#ttlh h1 {
+    padding-top: 0;
+
+    font-size: 40px;
+    font-weight: 700;
+}
+
+#ttlh h1 span {
+    color: var(--cor-primaria);
+}

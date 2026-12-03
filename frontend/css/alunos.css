@@ -50,39 +50,6 @@ button {
 
 
 /* =========================================================
-   CORREÇÃO DA LOGO DA BARRA LATERAL
-========================================================= */
-
-#ttlm {
-    width: 100%;
-    min-width: 0;
-
-    display: flex;
-    align-items: center;
-
-    white-space: nowrap;
-
-    overflow: visible;
-}
-
-#ttlm #styllu,
-#ttlm #gym {
-    flex-shrink: 0;
-    white-space: nowrap;
-    overflow: visible;
-}
-
-#ttlm #styllu {
-    margin-right: 8px;
-}
-
-#ttlm #gym {
-    display: block;
-    overflow: visible;
-}
-
-
-/* =========================================================
    CABEÇALHO
 ========================================================= */
 

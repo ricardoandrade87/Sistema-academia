@@ -25,44 +25,21 @@
     flex: 1;
     min-width: 0;
 }
-header{
-    grid-column: 2;
-    grid-row: 1;
-    height: 100px;
-    min-height: 10px;
-    width: 100%;
-    background-color: var(--cor-card);
-    color: var(--cor-texto);
-    border-bottom: 2px solid var(--cor-borda);
-}
-#ttlh{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    h1{
-        padding-top: 25px;
-        font-size: 40px;
-        gap: 5px;
-        span{
-            color: var(--cor-primaria);
-        }
-    }
-}
 .conteudo{
     grid-column: 2;
     grid-row: 2;
     padding: 30px;
 }
 #ttl{
-    color: var(--cor-texto);
     h1{
         font-size: 50px;
         font-weight: bolder;
         margin-bottom: 5px;
+        color: var(--cor-texto);
     }
     h3{
         font-weight: lighter;
+        color: var(--cor-texto-suave);
     }
 }
 .botoes{
