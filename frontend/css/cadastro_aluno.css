@@ -1,0 +1,100 @@
+#tela {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
+    padding: 30px;
+
+    transform: scale(0);
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.4s ease;
+
+    &.ativo {
+        transform: scale(1);
+        opacity: 1;
+        visibility: visible;
+    }
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+#container{
+    background-color: var(--cor-card);
+    border: solid 2px var(--cor-borda);
+    border-radius: 50px;
+    height: 520px;
+    width: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    #fechar{
+        align-self: flex-start;
+        margin-left: 20px;
+        border: 1px solid var(--cor-borda);
+        border-radius: 10px;
+        height: 40px;
+        width: 70px;
+        color: var(--cor-texto);
+        font-weight: bolder;
+        background-color: var(--cor-fundo);
+        &:hover{
+            border: 0.5px solid var(--cor-texto-suave);
+            background-color: var(--cor-card);
+        }
+    }
+    #ttlc{
+    display: flex;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+
+    }
+
+    .sttlc{
+        margin-top: 10px;
+        margin-bottom: 10px;
+        margin-left: 2px;
+        color: var(--cor-texto);
+    }
+    input{
+    &[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+    }
+    padding-left: 4px;
+    background-color: var( --cor-fundo);
+    margin-top: -40px;
+    height: 40px;
+    width: 400px;
+    border: 2px solid var(--cor-borda);
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--cor-texto-suave);
+    ::placeholder{
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--cor-texto-suave);
+        }
+    }
+    #confirm{
+    border: none;
+    margin-top: 20px;
+    border-radius: 10px;
+    font-size: 20px;
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+    font-weight: bold;
+    height: 60px;
+    width: 350px;
+    cursor: pointer;
+    &:hover{
+    background-color: var(--cor-primaria-hover);
+        }
+    }
+}
+}
