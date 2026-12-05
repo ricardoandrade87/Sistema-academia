@@ -2,6 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
 
 /* CONFIGURAÇÕES GERAIS */
+
 * {
     margin: 0;
     padding: 0;
@@ -12,16 +13,34 @@
 button {
     cursor: pointer;
 }
-/*Mudanças de tema*/
- [data-theme ="dark"] #icon_sttl {
+
+/* CORES ESPECÍFICAS DOS TEMAS */
+
+[data-theme="light"] #icon_sttl {
+    background-color: #FDE1E2;
+    color: #D11D24;
+}
+
+[data-theme="dark"] #icon_sttl {
     background-color: #5F1D26;
     color: #FFFFFF;
 }
- [data-theme ="light"] #icon_sttl{
-    background-color:  #FDE1E2;
+
+[data-theme="light"] #file {
     color: #D11D24;
- }
-/* Estrutura principal */
+}
+
+[data-theme="dark"] #file {
+    color: #F2555B;
+}
+
+[data-theme="dark"] .btn-editar,
+[data-theme="dark"] .btn-criar-ficha {
+    color: #13151D;
+}
+
+/* ESTRUTURA PRINCIPAL */
+
 .alin {
     display: grid;
     grid-template-columns: 350px minmax(0, 1fr);
@@ -34,57 +53,698 @@ button {
     grid-row: 1 / 3;
 }
 
-#area_principal {
+.area_principal {
     grid-column: 2;
     grid-row: 1 / 3;
+
     display: flex;
     flex-direction: column;
     min-width: 0;
+    width: 100%;
 }
 
-.conteudo{
-    padding: 30px;
+/* CONTEÚDO PRINCIPAL */
+
+.conteudo {
+    width: 100%;
     min-width: 0;
+    padding: 30px;
 }
 
-.sttl{
+/* PARTE SUPERIOR */
+
+.sttl {
     display: flex;
     align-items: center;
     gap: 20px;
-    #icon_sttl{
-        height: 70px;
-        width: 70px;
-        padding: 10px;
-        border: none;
-        border-radius: 10px;
-    }
-    .txt{
-        font-size: 24px;
-        margin-right: 100px;
-        h2{
-            color: var(--cor-texto);
-            font-weight: bold;
-        }
-        p{
-            color: var(--cor-texto-suave);
-            font-weight: lighter;
-        }
-    }
+    margin-bottom: 25px;
 }
- #nv_ficha{
-    display: flex;
-    justify-content: center;
-    align-items:center ;
-    gap: 5px;
-    width: 200px;
-    height: 55px;
-    font-size: 20px;
-    font-weight: bold;
+
+#icon_sttl {
+    width: 70px;
+    height: 70px;
+    padding: 10px;
+
     border: none;
     border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.txt {
+    flex: 1;
+    min-width: 0;
+}
+
+.txt h2 {
+    color: var(--cor-texto);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.txt p {
+    color: var(--cor-texto-suave);
+    font-size: 17px;
+    margin-top: 8px;
+}
+
+/* BOTÃO NOVA FICHA */
+
+#nv_ficha {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 200px;
+    height: 55px;
+    flex-shrink: 0;
+
+    font-size: 18px;
+    font-weight: 700;
+
     color: #FFFFFF;
     background-color: #D11D24;
-    &:hover{
-        background-color: #5F1D26;
+
+    border: none;
+    border-radius: 10px;
+
+    transition: background-color 0.3s ease;
+}
+
+#nv_ficha:hover {
+    background-color: #AA1820;
+}
+
+#nv_ficha svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* DIVISÃO DOS PAINÉIS */
+
+.divisao {
+    display: grid;
+    grid-template-columns: 425px minmax(0, 1fr);
+    gap: 25px;
+
+    align-items: start;
+    width: 100%;
+}
+
+/* PAINEL ESQUERDO */
+
+#alunos {
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+
+    color: var(--cor-texto);
+    background-color: var(--cor-card);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+}
+
+/* TÍTULO */
+
+#ttll {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#ttll h2 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+#file {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+}
+
+#total {
+    margin-left: auto;
+
+    color: var(--cor-texto-suave);
+    font-size: 14px;
+    font-weight: 400;
+
+    white-space: nowrap;
+}
+
+/* PESQUISA */
+
+.pesquisa {
+    position: relative;
+    width: 100%;
+    margin-top: 20px;
+}
+
+#pesquisa {
+    width: 100%;
+    height: 50px;
+    padding: 0 15px 0 45px;
+
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 5px;
+
+    outline: none;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+#pesquisa::placeholder {
+    color: var(--cor-texto-suave);
+}
+
+#pesquisa:focus {
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 2px rgba(209, 29, 36, 0.12);
+}
+
+#lupa {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 20px;
+    height: 20px;
+
+    color: var(--cor-texto-suave);
+    pointer-events: none;
+}
+
+/* LISTA DE FICHAS */
+
+#lista_alunos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* BOTÕES DAS FICHAS */
+
+.card-ficha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    width: 100%;
+    padding: 15px;
+
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.card-ficha:hover {
+    border-color: var(--cor-primaria);
+}
+
+.card-ficha.ativo {
+    border-color: var(--cor-primaria);
+    background-color: var(--cor-fundo);
+}
+
+.info-ficha {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.info-ficha h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.info-ficha p {
+    font-size: 14px;
+    color: var(--cor-texto-suave);
+}
+
+.icone-ficha {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: var(--cor-primaria);
+}
+
+/* PAINEL DIREITO */
+
+#painel-ficha {
+    width: 100%;
+    min-width: 0;
+    min-height: 400px;
+
+    padding: 25px;
+
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 15px;
+}
+
+/* ESTADO VAZIO */
+
+.estado-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 350px;
+    gap: 18px;
+    padding: 20px;
+
+    text-align: center;
+}
+
+.icone-vazio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 85px;
+    height: 85px;
+
+    border-radius: 20px;
+    background-color: #FDE1E2;
+    color: #D11D24;
+}
+
+[data-theme="dark"] .icone-vazio {
+    background-color: #5F1D26;
+    color: #F2555B;
+}
+
+.icone-vazio svg {
+    width: 40px;
+    height: 40px;
+    stroke-width: 1.5;
+}
+
+.estado-vazio h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--cor-texto);
+}
+
+.estado-vazio p {
+    max-width: 380px;
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    color: var(--cor-texto-suave);
+}
+
+/* BOTÃO NOVA FICHA DO ESTADO VAZIO */
+
+.btn-criar-ficha {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: auto;
+    padding: 13px 25px;
+
+    background-color: var(--cor-primaria);
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: filter 0.2s ease;
+}
+
+.btn-criar-ficha:hover {
+    filter: brightness(0.9);
+}
+
+.btn-criar-ficha svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* DETALHES DA FICHA */
+
+.detalhes-ficha,
+.area-exercicios,
+.lista-exercicios {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* CABEÇALHO DA FICHA */
+
+.cabecalho-ficha {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cabecalho-ficha h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--cor-texto);
+}
+
+.cabecalho-ficha h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.cabecalho-ficha p {
+    font-size: 15px;
+    color: var(--cor-texto-suave);
+}
+
+/* EXERCÍCIOS */
+
+.area-exercicios h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.exercicio {
+    padding: 15px;
+
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+}
+
+.exercicio h4 {
+    margin-bottom: 5px;
+
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.exercicio p {
+    font-size: 14px;
+    color: var(--cor-texto-suave);
+}
+
+/* BOTÕES EDITAR E EXCLUIR */
+
+.acoes-ficha {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.btn-editar,
+.btn-excluir {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 14px 20px;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        filter 0.3s ease;
+}
+
+.acoes-ficha .btn-editar,
+.acoes-ficha .btn-excluir {
+    flex: 1;
+    min-width: 0;
+}
+
+/* EDITAR */
+
+.btn-editar {
+    background-color: var(--cor-primaria);
+    color: #FFFFFF;
+}
+
+.btn-editar:hover {
+    filter: brightness(0.9);
+}
+
+.btn-editar svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* EXCLUIR */
+
+.btn-excluir {
+    background-color: #B91C1C;
+    color: #FFFFFF;
+}
+
+.btn-excluir:hover {
+    background-color: #991B1B;
+}
+
+.btn-excluir svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* FORMULÁRIO DE CRIAÇÃO E EDIÇÃO */
+
+.form-editar {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-editar h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cor-texto);
+}
+
+.form-editar label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+/* INPUTS */
+
+.form-editar input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+
+    outline: none;
+
+    transition: border-color 0.3s ease;
+}
+
+.form-editar input:focus {
+    border-color: var(--cor-primaria);
+}
+
+.form-editar input::placeholder {
+    color: var(--cor-texto-suave);
+}
+
+/* CAMPOS DOS EXERCÍCIOS */
+
+.campos-exercicios {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.editar-exercicio {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 15px;
+
+    background-color: var(--cor-fundo);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+}
+
+/* BOTÕES SECUNDÁRIOS */
+
+.btn-secundario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    padding: 12px;
+
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+
+    transition: border-color 0.3s ease;
+}
+
+.btn-secundario:hover {
+    border-color: var(--cor-primaria);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1450px) {
+    .divisao {
+        grid-template-columns: 350px minmax(0, 1fr);
     }
- }
+
+    .conteudo {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .divisao {
+        grid-template-columns: 1fr;
+    }
+
+    .sttl {
+        flex-wrap: wrap;
+    }
+
+    #nv_ficha {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 900px) {
+    .alin {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    #menu,
+    .area_principal {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .conteudo {
+        padding: 20px;
+    }
+
+    .divisao {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .conteudo {
+        padding: 15px;
+    }
+
+    .sttl {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .txt h2 {
+        font-size: 21px;
+    }
+
+    .txt p {
+        font-size: 14px;
+    }
+
+    #icon_sttl {
+        width: 55px;
+        height: 55px;
+    }
+
+    #nv_ficha {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    #alunos,
+    #painel-ficha {
+        padding: 15px;
+    }
+
+    #ttll h2 {
+        font-size: 17px;
+    }
+
+    #total {
+        font-size: 12px;
+    }
+
+    .estado-vazio {
+        padding: 10px;
+        min-height: 300px;
+    }
+
+    .estado-vazio h2 {
+        font-size: 20px;
+    }
+
+    .acoes-ficha {
+        flex-direction: column;
+    }
+
+    .acoes-ficha .btn-editar,
+    .acoes-ficha .btn-excluir {
+        width: 100%;
+        flex: auto;
+    }
+}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,27 +9,31 @@
     <link rel="stylesheet" href="../css/header.css">
     <link rel="stylesheet" href="../css/task_bar.css">
     <link rel="stylesheet" href="../css/ficha_semanal.css">
+
     <script>
-    const temaSalvo = localStorage.getItem("tema");
-    document.documentElement.setAttribute(
-        "data-theme",
-        temaSalvo === "dark" ? "dark" : "light"
-    );
+        const temaSalvo = localStorage.getItem("tema");
+
+        document.documentElement.setAttribute(
+            "data-theme",
+            temaSalvo === "dark" ? "dark" : "light"
+        );
     </script>
 
+    <script src="https://unpkg.com/lucide@latest" defer></script>
     <script src="../js/theme.js" defer></script>
     <script src="../js/task_bar.js" defer></script>
     <script src="../js/ficha.js" defer></script>
-    <script src="https://unpkg.com/lucide@latest" defer></script>
-
 </head>
+
 <body>
+
     <!-- BOTÃO DE TEMA -->
     <abbr title="Alterar tema">
-        <button id="theme">
+        <button id="theme" type="button">
             <i data-lucide="sun"></i>
         </button>
     </abbr>
+
     <!-- ESTRUTURA PRINCIPAL -->
     <div class="alin">
 
@@ -58,39 +62,98 @@
                     <span>Fichas</span>
                 </button>
 
-                <button id="sair">
-                    <i class="icon_menu" data-lucide="square-arrow-left-exit"></i>
-                    <span>Sair</span>
-                </button>
+                <div class="sair">
+                    <hr>
 
+                    <button id="sair">
+                        <i
+                            class="icon_menu"
+                            data-lucide="square-arrow-left-exit">
+                        </i>
+                        <span>Sair</span>
+                    </button>
                 </div>
-         </div>
-         <div class="area_principal">
-             <header>
-                    <div id="ttlh">
-                        <h1><span>|</span>Fichas de Treino</h1>
-                    </div>
-             </header>
 
-             <div class="conteudo">
-                 <div class = "sttl">
+            </div>
+        </div>
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="area_principal">
+
+            <header>
+                <div id="ttlh">
+                    <h1><span>|</span>Fichas de Treino</h1>
+                </div>
+            </header>
+
+            <main class="conteudo">
+
+                <!-- PARTE SUPERIOR -->
+                <div class="sttl">
+
                     <i id="icon_sttl" data-lucide="file-text"></i>
+
                     <div class="txt">
                         <h2>Gerencie fichas de treino</h2>
-                        <p>Crie, edite e visualize fichas personalizadas para seus alunos</p>
+                        <p>
+                            Crie, edite e visualize fichas
+                            personalizadas para seus alunos.
+                        </p>
                     </div>
-                    <button id="nv_ficha"> <i data-lucide="plus"></i> <span>Nova Ficha</span></button>
-                 </div>
-             </div>
-         </div>
-    </div> 
-    <!-- INICIALIZAÇÃO DOS ÍCONES-->
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        if (window.lucide) {
-            window.lucide.createIcons();
+
+                    <button id="nv_ficha" type="button">
+                        <i data-lucide="plus"></i>
+                        <span>Nova Ficha</span>
+                    </button>
+
+                </div>
+
+                <!-- PARTE INFERIOR -->
+                <div class="divisao">
+
+                    <!-- LADO ESQUERDO -->
+                    <section id="alunos">
+
+                        <div id="ttll">
+                            <i id="file" data-lucide="file-text"></i>
+
+                            <h2>Minhas fichas</h2>
+
+                            <h3 id="total">Total: 0</h3>
+                        </div>
+
+                        <div class="pesquisa">
+                            <i id="lupa" data-lucide="search"></i>
+
+                            <input
+                                id="pesquisa"
+                                type="search"
+                                placeholder="Buscar por aluno..."
+                            >
+                        </div>
+
+                        <!-- Lista criada pelo JavaScript -->
+                        <div id="lista_alunos"></div>
+
+                    </section>
+
+                    <!-- LADO DIREITO -->
+                    <section id="painel-ficha"></section>
+
+                </div>
+
+            </main>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            if (window.lucide) {
+                lucide.createIcons();
             }
         });
     </script>
+
 </body>
 </html>

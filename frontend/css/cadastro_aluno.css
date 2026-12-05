@@ -80,6 +80,10 @@
     font-weight: bold;
     color: var(--cor-texto-suave);
         }
+    &:focus{
+        border-color: var(--cor-primaria);
+        outline: none;
+    }
     }
     #confirm{
     border: none;

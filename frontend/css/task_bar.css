@@ -70,7 +70,11 @@
     flex-direction: column;
     gap: 10px;
 }
-#sair{
+.sair{
     margin-top: 300px;
     margin-bottom: 30px;
+    hr{
+        border: 1px solid var(--cor-borda);
+        margin-bottom: 10px;
+    }
 }
