@@ -2,12 +2,14 @@ from dataclasses import dataclass
 from typing import Optional
 from sqlite3 import Row
 
+
 @dataclass
 class FichaTreino:
     aluno_id: int
     nome: str
     dia_semana: str
     observacoes: Optional[str] = None
+    conteudo: Optional[str] = None
     id: Optional[int] = None
 
     @classmethod
@@ -17,7 +19,8 @@ class FichaTreino:
             aluno_id=row["aluno_id"],
             nome=row["nome"],
             dia_semana=row["dia_semana"],
-            observacoes=row["observacoes"]
+            observacoes=row["observacoes"],
+            conteudo=row["conteudo"]
         )
 
     def to_dict(self) -> dict:
@@ -26,5 +29,6 @@ class FichaTreino:
             "aluno_id": self.aluno_id,
             "nome": self.nome,
             "dia_semana": self.dia_semana,
-            "observacoes": self.observacoes
+            "observacoes": self.observacoes,
+            "conteudo": self.conteudo
         }

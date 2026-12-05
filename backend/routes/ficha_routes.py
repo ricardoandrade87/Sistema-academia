@@ -37,6 +37,7 @@ def post_ficha():
             aluno_id=dados.get("aluno_id"),
             nome=dados.get("nome"),
             dia_semana=dados.get("dia_semana"),
+            conteudo=dados.get("conteudo"),
             observacoes=dados.get("observacoes"),
         )
         return jsonify({
@@ -79,6 +80,7 @@ def put_ficha(ficha_id: int):
             ficha_id=ficha_id,
             nome=dados.get("nome"),
             dia_semana=dados.get("dia_semana"),
+            conteudo=dados.get("conteudo"),
             observacoes=dados.get("observacoes"),
         )
         return jsonify({

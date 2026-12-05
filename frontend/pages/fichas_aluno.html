@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fichas do Aluno</title>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/task_bar.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/fichas_aluno.css">
+
+    <!-- Tema -->
+    <script>
+        const tema = localStorage.getItem("tema") || "dark";
+        document.documentElement.setAttribute("data-theme", tema);
+    </script>
+
+    <!-- Scripts -->
+    <script src="../js/theme.js" defer></script>
+    <script src="../js/task_bar.js" defer></script>
+    <script src="../js/fichas_aluno.js" defer></script>
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+
+<body>
+
+    <!-- BOTÃO DE TEMA -->
+    <abbr title="Alterar tema">
+        <button id="theme">
+            <i data-lucide="sun"></i>
+        </button>
+    </abbr>
+
+    <div class="alin">
+
+        <!-- BARRA LATERAL -->
+        <div id="menu">
+
+            <div id="ttlm">
+                <h2 id="styllu">STYLLU</h2>
+                <h2 id="gym">ACADEMIA</h2>
+            </div>
+
+            <div class="botoes_tsk">
+
+                <button data-link="home.html">
+                    <i class="icon_menu" data-lucide="home"></i>
+                    <span>Início</span>
+                </button>
+
+                <button data-link="alunos.html">
+                    <i class="icon_menu" data-lucide="user"></i>
+                    <span>Alunos</span>
+                </button>
+
+                <button data-link="ficha_semanal.html">
+                    <i class="icon_menu" data-lucide="file"></i>
+                    <span>Fichas</span>
+                </button>
+
+                <button id="sair">
+                    <i class="icon_menu" data-lucide="square-arrow-left-exit"></i>
+                    <span>Sair</span>
+                </button>
+
+            </div>
+        </div>
+
+        <!-- ÁREA PRINCIPAL -->
+        <div id="area_principal">
+
+            <header>
+                <div id="ttlh">
+                    <h1><span>|</span>Fichas de Treino</h1>
+                </div>
+            </header>
+
+            <main class="conteudo_fichas">
+
+                <!-- CABEÇALHO DO ALUNO -->
+                <section class="cabecalho_aluno_fichas">
+
+                    <div>
+                        <h1 id="nome_aluno">Carregando aluno...</h1>
+                        <p>Gerencie as fichas de treino deste aluno.</p>
+                    </div>
+
+                    <button id="btn_voltar">
+                        <i data-lucide="arrow-left"></i>
+                        Voltar
+                    </button>
+
+                </section>
+
+                <!-- FORMULÁRIO DE CRIAÇÃO -->
+                <section id="formulario_ficha" class="card_formulario" hidden>
+
+                    <div class="titulo_formulario">
+                        <div>
+                            <h2>Nova ficha de treino</h2>
+                            <p>Preencha as informações para cadastrar uma ficha.</p>
+                        </div>
+                    </div>
+
+                    <form id="form_criar_ficha">
+
+                        <div class="campo_formulario">
+                            <label for="nome_ficha">Nome da ficha</label>
+                            <input
+                                type="text"
+                                id="nome_ficha"
+                                placeholder="Ex.: Treino A - Superior"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo_formulario">
+                            <label for="dia_semana">Dia da semana</label>
+
+                            <select id="dia_semana" required>
+                                <option value="">Selecione um dia</option>
+                                <option value="Segunda-feira">Segunda-feira</option>
+                                <option value="Terça-feira">Terça-feira</option>
+                                <option value="Quarta-feira">Quarta-feira</option>
+                                <option value="Quinta-feira">Quinta-feira</option>
+                                <option value="Sexta-feira">Sexta-feira</option>
+                                <option value="Sábado">Sábado</option>
+                                <option value="Domingo">Domingo</option>
+                            </select>
+                        </div>
+
+                        <div class="campo_formulario">
+                            <label for="conteudo_ficha">Conteúdo do treino</label>
+
+                            <textarea
+                                id="conteudo_ficha"
+                                rows="8"
+                                placeholder="Descreva os exercícios, séries, repetições e observações do treino..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="campo_formulario">
+                            <label for="observacoes_ficha">Observações (opcional)</label>
+
+                            <textarea
+                                id="observacoes_ficha"
+                                rows="3"
+                                placeholder="Informações adicionais sobre o treino..."
+                            ></textarea>
+                        </div>
+
+                        <div class="acoes_formulario">
+
+                            <button type="button" id="cancelar_ficha">
+                                Cancelar
+                            </button>
+
+                            <button type="submit" id="salvar_ficha">
+                                <i data-lucide="save"></i>
+                                Salvar ficha
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- LISTAGEM DE FICHAS -->
+                <section class="lista_fichas_aluno">
+
+                    <div class="cabecalho_lista_fichas">
+
+                        <div>
+                            <h2>Fichas cadastradas</h2>
+                            <p>Visualize e gerencie os treinos do aluno.</p>
+                        </div>
+
+                        <button id="btn_nova_ficha">
+                            <i data-lucide="plus"></i>
+                            Criar nova ficha
+                        </button>
+
+                    </div>
+
+                    <div id="lista_fichas">
+
+                        <!-- As fichas serão inseridas pelo JavaScript -->
+
+                    </div>
+
+                    <div id="fichas_vazias" hidden>
+
+                        <i data-lucide="clipboard-list"></i>
+
+                        <h2>Nenhuma ficha cadastrada</h2>
+
+                        <p>
+                            Este aluno ainda não possui fichas de treino.
+                            Crie a primeira ficha para começar.
+                        </p>
+
+                        <button id="btn_primeira_ficha">
+                            <i data-lucide="plus"></i>
+                            Criar primeira ficha
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

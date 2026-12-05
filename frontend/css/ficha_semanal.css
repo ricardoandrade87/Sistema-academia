@@ -1,0 +1,388 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+button {
+    cursor: pointer;
+}
+/*Mudanças de tema*/
+ [data-theme ="dark"] #icon_sttl {
+    background-color: #5F1D26;
+    color: #FFFFFF;
+}
+ [data-theme ="light"] #icon_sttl{
+    background-color:  #FDE1E2;
+    color: #D11D24;
+ }
+/* Estrutura principal */
+.alin {
+    display: grid;
+    grid-template-columns: 350px minmax(0, 1fr);
+    grid-template-rows: 100px 1fr;
+    min-height: 100vh;
+}
+
+#menu {
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+
+#area_principal {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.conteudo{
+    padding: 30px;
+    min-width: 0;
+}
+
+/* CABEÇALHO DA PÁGINA */
+.cabecalho_ficha {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+#ttl {
+    color: var(--cor-texto);
+}
+
+#ttl h1 {
+    font-size: 50px;
+    font-weight: bolder;
+    margin-bottom: 5px;
+    display: flex;
+}
+
+#ttl h3 {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--cor-texto-suave);
+    display: flex;
+}
+ /* BOTÃO NOVA FICHA */
+#nv_ficha {
+    height: 52px;
+    min-width: 190px;
+    padding: 0 20px;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-card);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+#nv_ficha svg {
+    width: 19px;
+    height: 19px;
+}
+
+#nv_ficha:hover {
+    opacity: 0.9;
+}
+
+.area_busca {
+    width: 100%;
+    margin-top: 25px;
+}
+
+.campo_busca {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+    color: var(--cor-texto-suave);
+    transition: border-color 0.2s ease;
+}
+
+.campo_busca:focus-within {
+    border-color: var(--cor-primaria);
+}
+
+.campo_busca svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.campo_busca input {
+    width: 100%;
+    height: 100%;
+    margin-left: 10px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--cor-texto);
+    font-size: 14px;
+}
+
+.campo_busca input::placeholder {
+    color: var(--cor-texto-suave);
+}
+
+@media (max-width: 850px) {
+
+    #ttl h1 {
+        font-size: 38px;
+    }
+
+    #ttl h3 {
+        font-size: 14px;
+    }
+
+    #nv_ficha {
+        min-width: 160px;
+    }
+
+}
+
+@media (max-width: 650px) {
+    .cabecalho_ficha {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+    #ttl {
+        width: 100%;
+        min-width: 0;
+    }
+    #ttl h1 {
+        font-size: 34px;
+    }
+    #nv_ficha {
+        width: 100%;
+        min-width: 0;
+        height: 52px;
+        margin: 4px 0 0;
+    }
+}
+
+@media (max-width: 650px) {
+
+    #indice,
+    .linha_ficha {
+        grid-template-columns: minmax(0, 1fr) 100px;
+        gap: 10px;
+    }
+
+    #indice span:nth-child(2),
+    .linha_ficha span:nth-child(2) {
+        display: none;
+    }
+
+    .acao_ficha {
+        width: 100%;
+        padding: 0 6px;
+        font-size: 11px;
+    }
+
+    #indice span:last-child {
+    grid-column: 2;
+    }
+
+    .linha_ficha .acao_ficha {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+}
+
+/* CARD DE FICHAS */
+#lista_alunos {
+    width: 100%;
+    margin-top: 25px;
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+    color: var(--cor-texto);
+    overflow: hidden;
+}
+
+/* CABEÇALHO DO CARD */
+.cabecalho_lista {
+    width: 100%;
+    min-height: 68px;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.titulo_lista {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.titulo_lista svg {
+    width: 21px;
+    height: 21px;
+    color: var(--cor-primaria);
+}
+
+.titulo_lista h2 {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+#contador_alunos {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cor-texto-suave);
+}
+
+/* CABEÇALHO DAS COLUNAS */
+#indice {
+    width: calc(100% - 40px);
+    margin: 0 20px;
+    min-height: 48px;
+    padding: 0 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 190px;
+    align-items: center;
+    gap: 20px;
+    background-color: var(--cor-borda);
+    border-radius: 9px;
+}
+
+/* LINHAS DOS ALUNOS */
+.linha_ficha {
+    width: calc(100% - 40px);
+    min-height: 65px;
+    margin: 0 20px;
+    padding: 10px 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 190px;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.linha_ficha:last-child {
+    border-bottom: none;
+}
+
+.linha_ficha span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    color: var(--cor-texto);
+}
+
+.acao_ficha {
+    min-height: 38px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-card);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.acao_ficha svg {
+    width: 16px;
+    height: 16px;
+}
+
+#indice span {
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+#indice span:last-child {
+    text-align: center;
+}
+
+/* ESTADO VAZIO */
+#lista_vazia {
+    width: 100%;
+    min-height: 300px;
+    padding: 40px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.icone_vazio {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--cor-borda);
+    color: var(--cor-texto-suave);
+}
+
+.icone_vazio svg {
+    width: 26px;
+    height: 26px;
+}
+
+#lista_vazia h2 {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+#lista_vazia p {
+    max-width: 450px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--cor-texto-suave);
+    margin-bottom: 20px;
+}
+
+#criar_primeira_ficha {
+    height: 44px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-card);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#criar_primeira_ficha svg {
+    width: 18px;
+    height: 18px;
+}

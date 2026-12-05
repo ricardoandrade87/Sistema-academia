@@ -2,8 +2,8 @@
 const API_URL = "http://127.0.0.1:5000/api/fichas";
 
 // Botão Cadastrar aluno
-document.getElementById("Cad_aluno").addEventListener("click", () => {
-    window.location.href = "cadastro_aluno.html";
+document.getElementById("Lista_alunos").addEventListener("click", () => {
+    window.location.href = "alunos.html";
 });
 
 // Botão Gerenciar fichas

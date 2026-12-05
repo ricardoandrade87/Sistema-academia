@@ -21,7 +21,7 @@ def _garantir_aluno_existe(conn: sqlite3.Connection, aluno_id: int) -> None:
 def _garantir_ficha_existe(conn: sqlite3.Connection, ficha_id: int) -> FichaTreino:
     row = conn.execute(
         """
-        SELECT id, aluno_id, nome, dia_semana, observacoes
+        SELECT id, aluno_id, nome, dia_semana, observacoes, conteudo
         FROM fichas_treino
         WHERE id = ?;
         """,
@@ -50,10 +50,12 @@ def criar_ficha(
     aluno_id: int,
     nome: str,
     dia_semana: str,
+    conteudo: Optional[str] = None,
     observacoes: Optional[str] = None,
 ) -> FichaTreino:
     nome_limpo = (nome or "").strip()
     dia_limpo = (dia_semana or "").strip()
+    conteudo_limpo = (conteudo or "").strip()
     obs_limpa = (observacoes or "").strip() if observacoes is not None else ""
     obs_final = obs_limpa or None
 
@@ -61,6 +63,8 @@ def criar_ficha(
         raise FichaServiceError("O nome da ficha é obrigatório.")
     if not dia_limpo:
         raise FichaServiceError("O dia da semana é obrigatório.")
+    if not conteudo_limpo:
+        raise FichaServiceError("O conteúdo da ficha é obrigatório.")
 
     try:
         with closing(get_db_connection()) as conn:
@@ -68,17 +72,17 @@ def criar_ficha(
 
             cursor = conn.execute(
                 """
-                INSERT INTO fichas_treino (aluno_id, nome, dia_semana, observacoes)
-                VALUES (?, ?, ?, ?);
+                INSERT INTO fichas_treino (aluno_id, nome, dia_semana, observacoes, conteudo)
+                VALUES (?, ?, ?, ?, ?);
                 """,
-                (aluno_id, nome_limpo, dia_limpo, obs_final),
+                (aluno_id, nome_limpo, dia_limpo, obs_final, conteudo_limpo),
             )
             conn.commit()
             novo_id = cursor.lastrowid
 
             row = conn.execute(
                 """
-                SELECT id, aluno_id, nome, dia_semana, observacoes
+                SELECT id, aluno_id, nome, dia_semana, observacoes, conteudo
                 FROM fichas_treino
                 WHERE id = ?;
                 """,
@@ -100,7 +104,7 @@ def listar_fichas_por_aluno(aluno_id: int) -> List[FichaTreino]:
         _garantir_aluno_existe(conn, aluno_id)
         rows = conn.execute(
             """
-            SELECT id, aluno_id, nome, dia_semana, observacoes
+            SELECT id, aluno_id, nome, dia_semana, observacoes, conteudo
             FROM fichas_treino
             WHERE aluno_id = ?
             ORDER BY id ASC;
@@ -141,11 +145,13 @@ def atualizar_ficha(
     nome: str,
     dia_semana: str,
     observacoes: Optional[str] = None,
+    conteudo: Optional[str] = None,
 ) -> FichaTreino:
     nome_limpo = (nome or "").strip()
     dia_limpo = (dia_semana or "").strip()
     obs_limpa = (observacoes or "").strip() if observacoes is not None else ""
     obs_final = obs_limpa or None
+    conteudo_final = (conteudo or "").strip() if conteudo is not None else None
 
     if not nome_limpo:
         raise FichaServiceError("O nome da ficha é obrigatório.")
@@ -156,19 +162,29 @@ def atualizar_ficha(
         with closing(get_db_connection()) as conn:
             _garantir_ficha_existe(conn, ficha_id)
 
+            ficha_atual = _garantir_ficha_existe(conn, ficha_id)
+            
+            if conteudo is None:
+                 conteudo_final = ficha_atual.conteudo
+            else:
+                conteudo_final = conteudo.strip()
+            
+                if not conteudo_final:
+                    raise FichaServiceError("O conteúdo da ficha é obrigatório.")
+
             conn.execute(
                 """
                 UPDATE fichas_treino
-                SET nome = ?, dia_semana = ?, observacoes = ?
+                SET nome = ?, dia_semana = ?, observacoes = ?, conteudo = ?
                 WHERE id = ?;
                 """,
-                (nome_limpo, dia_limpo, obs_final, ficha_id),
+                (nome_limpo, dia_limpo, obs_final, conteudo_final, ficha_id),
             )
             conn.commit()
 
             row = conn.execute(
                 """
-                SELECT id, aluno_id, nome, dia_semana, observacoes
+                SELECT id, aluno_id, nome, dia_semana, observacoes, conteudo
                 FROM fichas_treino
                 WHERE id = ?;
                 """,

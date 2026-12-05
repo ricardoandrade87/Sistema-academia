@@ -1,0 +1,610 @@
+
+/* ========================================
+   ESTRUTURA PRINCIPAL
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+button {
+    cursor: pointer;
+}
+
+.alin {
+    display: grid;
+    grid-template-columns: 350px minmax(0, 1fr);
+    grid-template-rows: 100px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+#menu {
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+
+#area_principal {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    height: 100px;
+    min-height: 100px;
+    width: 100%;
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
+    border-bottom: 2px solid var(--cor-borda);
+}
+
+#ttlh {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+#ttlh h1 {
+    font-size: 40px;
+    font-weight: 700;
+}
+
+#ttlh h1 span {
+    color: var(--cor-primaria);
+}
+
+/* ========================================
+   CONTEÚDO DA PÁGINA
+======================================== */
+
+.conteudo_fichas {
+    width: 100%;
+    padding: 30px;
+    color: var(--cor-texto);
+    overflow-x: hidden;
+}
+
+.cabecalho_aluno_fichas {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.cabecalho_aluno_fichas h1 {
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.cabecalho_aluno_fichas p {
+    color: var(--cor-texto-suave);
+    font-size: 14px;
+}
+
+/* BOTÃO VOLTAR */
+
+#btn_voltar {
+    min-height: 44px;
+    padding: 0 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 9px;
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+#btn_voltar:hover {
+    border-color: var(--cor-primaria);
+}
+
+#btn_voltar svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* ========================================
+   FORMULÁRIO DE CRIAÇÃO
+======================================== */
+
+.card_formulario {
+    width: 100%;
+    margin-bottom: 25px;
+    padding: 25px;
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+}
+
+.card_formulario[hidden] {
+    display: none !important;
+}
+
+.titulo_formulario {
+    margin-bottom: 25px;
+}
+
+.titulo_formulario h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.titulo_formulario p {
+    font-size: 13px;
+    color: var(--cor-texto-suave);
+}
+
+/* CAMPOS */
+
+.campo_formulario {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.campo_formulario label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--cor-texto);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campo_formulario input,
+.campo_formulario select,
+.campo_formulario textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    outline: none;
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+}
+
+.campo_formulario input,
+.campo_formulario select {
+    min-height: 46px;
+}
+
+.campo_formulario textarea {
+    min-height: 90px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.campo_formulario input:focus,
+.campo_formulario select:focus,
+.campo_formulario textarea:focus {
+    border-color: var(--cor-primaria);
+}
+
+.campo_formulario input::placeholder,
+.campo_formulario textarea::placeholder {
+    color: var(--cor-texto-suave);
+    opacity: 0.8;
+}
+
+/* AÇÕES DO FORMULÁRIO */
+
+.acoes_formulario {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.acoes_formulario button {
+    min-height: 44px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+#cancelar_ficha {
+    background-color: var(--cor-borda);
+    color: var(--cor-texto);
+}
+
+#salvar_ficha {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-card);
+}
+
+.acoes_formulario button:hover {
+    opacity: 0.85;
+}
+
+.acoes_formulario svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* ========================================
+   LISTA DE FICHAS
+======================================== */
+
+.lista_fichas_aluno {
+    width: 100%;
+    padding: 22px;
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+}
+
+.cabecalho_lista_fichas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.cabecalho_lista_fichas h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.cabecalho_lista_fichas p {
+    font-size: 13px;
+    color: var(--cor-texto-suave);
+}
+
+/* BOTÃO NOVA FICHA */
+
+#btn_nova_ficha,
+#btn_primeira_ficha {
+    min-height: 44px;
+    padding: 0 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-card);
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+#btn_nova_ficha:hover,
+#btn_primeira_ficha:hover {
+    opacity: 0.9;
+}
+
+#btn_nova_ficha svg,
+#btn_primeira_ficha svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ========================================
+   CARD INDIVIDUAL DE CADA FICHA
+======================================== */
+
+#lista_fichas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ficha_item {
+    width: 100%;
+    border: 1px solid var(--cor-borda);
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.ficha_cabecalho {
+    width: 100%;
+    min-height: 65px;
+    padding: 12px 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
+    cursor: pointer;
+}
+
+.ficha_cabecalho:hover {
+    background-color: var(--cor-borda);
+}
+
+.ficha_identificacao {
+    min-width: 0;
+}
+
+.ficha_identificacao h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.ficha_identificacao p {
+    font-size: 12px;
+    color: var(--cor-texto-suave);
+}
+
+.ficha_cabecalho svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+/* CONTEÚDO EXPANDIDO */
+
+.ficha_conteudo {
+    padding: 20px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.ficha_texto {
+    width: 100%;
+    color: var(--cor-texto);
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ficha_editor {
+    width: 100%;
+    min-height: 180px;
+    padding: 13px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    outline: none;
+    resize: vertical;
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.ficha_editor:focus {
+    border-color: var(--cor-primaria);
+}
+
+/* OBSERVAÇÕES */
+
+.ficha_observacoes {
+    margin-top: 18px;
+    padding: 13px;
+    border-radius: 8px;
+    background-color: var(--cor-borda);
+}
+
+.ficha_observacoes strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+.ficha_observacoes p {
+    color: var(--cor-texto-suave);
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+/* BOTÕES DE AÇÃO DA FICHA */
+
+.acoes_ficha {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.acoes_ficha button {
+    min-height: 38px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.acoes_ficha button svg {
+    width: 16px;
+    height: 16px;
+}
+
+.btn_editar_ficha {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-card);
+}
+
+.btn_salvar_ficha {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-card);
+}
+
+.btn_cancelar_edicao {
+    background-color: var(--cor-borda);
+    color: var(--cor-texto);
+}
+
+.acoes_ficha button:hover {
+    opacity: 0.85;
+}
+
+/* ========================================
+   LISTA VAZIA
+======================================== */
+
+#fichas_vazias {
+    min-height: 270px;
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+#fichas_vazias[hidden] {
+    display: none !important;
+}
+
+#fichas_vazias > svg {
+    width: 35px;
+    height: 35px;
+    margin-bottom: 15px;
+    color: var(--cor-texto-suave);
+}
+
+#fichas_vazias h2 {
+    margin-bottom: 8px;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+#fichas_vazias p {
+    max-width: 420px;
+    margin-bottom: 18px;
+    color: var(--cor-texto-suave);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 1100px) {
+    .alin {
+        grid-template-columns: 300px minmax(0, 1fr);
+    }
+
+    .conteudo_fichas {
+        padding: 30px 25px;
+    }
+}
+
+@media (max-width: 850px) {
+    .alin {
+        grid-template-columns: 250px minmax(0, 1fr);
+    }
+
+    .conteudo_fichas {
+        padding: 25px 20px;
+    }
+
+    .cabecalho_aluno_fichas h1 {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 650px) {
+    .alin {
+        display: block;
+    }
+
+    #menu {
+        display: none;
+    }
+
+    #area_principal {
+        width: 100%;
+    }
+
+    header {
+        height: 80px;
+        min-height: 80px;
+    }
+
+    #ttlh h1 {
+        font-size: 28px;
+    }
+
+    .conteudo_fichas {
+        padding: 20px;
+    }
+
+    .cabecalho_aluno_fichas {
+        align-items: flex-start;
+    }
+
+    .cabecalho_aluno_fichas h1 {
+        font-size: 25px;
+    }
+
+    #btn_voltar {
+        min-width: 44px;
+        padding: 0 10px;
+    }
+
+    .card_formulario {
+        padding: 18px;
+    }
+
+    .lista_fichas_aluno {
+        padding: 17px;
+    }
+
+    .cabecalho_lista_fichas {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #btn_nova_ficha {
+        width: 100%;
+    }
+
+    .ficha_cabecalho {
+        padding: 12px;
+    }
+
+    .ficha_conteudo {
+        padding: 15px;
+    }
+
+    .acoes_formulario {
+        flex-direction: column-reverse;
+    }
+
+    .acoes_formulario button {
+        width: 100%;
+    }
+
+    .acoes_ficha {
+        justify-content: stretch;
+    }
+
+    .acoes_ficha button {
+        flex: 1;
+    }
+}

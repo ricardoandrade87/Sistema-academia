@@ -116,12 +116,12 @@ header {
     color: var(--cor-fundo);
 }
 
-.botoes #Cad_aluno:hover {
-    background-color: var(--cor-secundaria);
+.botoes #Lista_alunos:hover {
+    background-color: var(--cor-primaria);
     color: var(--cor-fundo);
 }
 
-.botoes #Cad_aluno:hover .icon_blue {
+.botoes #Lista_alunos:hover .icon_blue {
     color: var(--cor-fundo);
 }
 

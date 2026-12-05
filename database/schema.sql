@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS fichas_treino (
     nome TEXT NOT NULL,
     dia_semana TEXT NOT NULL,
     observacoes TEXT,
-
+    conteudo TEXT,
     FOREIGN KEY (aluno_id) REFERENCES alunos(id),
     UNIQUE (aluno_id, dia_semana)
 );

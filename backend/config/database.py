@@ -18,7 +18,7 @@ def get_db_connection() -> sqlite3.Connection:
 
 
 def init_db() -> None:
-    """Executa o schema.sql para criar ou atualizar as tabelas."""
+    """Cria as tabelas e aplica pequenas migrações necessárias."""
     if not SCHEMA_PATH.exists():
         print(
             f"[AVISO] schema.sql não encontrado em {SCHEMA_PATH}. "
@@ -33,6 +33,23 @@ def init_db() -> None:
         return
 
     with closing(get_db_connection()) as conn:
+        # Cria as tabelas que ainda não existem.
         conn.executescript(sql_script)
+
+        # Verifica as colunas existentes na tabela fichas_treino.
+        colunas = conn.execute(
+            "PRAGMA table_info(fichas_treino);"
+        ).fetchall()
+
+        nomes_colunas = [coluna["name"] for coluna in colunas]
+
+        # Adiciona conteudo somente se a coluna ainda não existir.
+        if "conteudo" not in nomes_colunas:
+            conn.execute(
+                "ALTER TABLE fichas_treino ADD COLUMN conteudo TEXT;"
+            )
+            print("[OK] Coluna 'conteudo' adicionada à tabela fichas_treino.")
+
         conn.commit()
+
     print(f"[OK] Banco conectado e schema aplicado em: {DB_PATH}")
