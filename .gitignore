@@ -1,3 +1,25 @@
-
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Configurações do VS Code
+.vscode/
+
+# Arquivos de ambiente e credenciais
+.env
+.env.*
+
+# Logs
+*.log
+
+# Banco de dados local
+database/academia.db
+database/academia.db-journal
+database/academia.db-wal
+database/academia.db-shm

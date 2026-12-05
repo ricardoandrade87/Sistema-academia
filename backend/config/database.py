@@ -2,9 +2,16 @@ import sqlite3
 from pathlib import Path
 from contextlib import closing
 
+import os
+
 project_root = Path(__file__).parent.parent.parent
+
 DATABASE_DIR = project_root / "database"
-DB_PATH = DATABASE_DIR / "academia.db"
+
+DB_PATH = Path(
+    os.getenv("DATABASE_PATH", str(DATABASE_DIR / "academia.db"))
+)
+
 SCHEMA_PATH = DATABASE_DIR / "schema.sql"
 
 def get_db_connection() -> sqlite3.Connection:
