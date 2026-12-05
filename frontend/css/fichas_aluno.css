@@ -256,6 +256,17 @@ header {
     height: 17px;
 }
 
+
+.btn_imprimir_ficha {
+    background-color: var(--cor-primaria);
+    color: white;
+}
+
+.btn_imprimir_ficha:hover {
+    opacity: 0.85;
+}
+
+
 /* ========================================
    LISTA DE FICHAS
 ======================================== */
@@ -633,4 +644,90 @@ header {
 
 .btn_excluir_ficha:hover {
     background-color: #b02a37;
+}
+
+
+/* ========================================
+   DOCUMENTO DE IMPRESSÃO
+======================================== */
+
+#documento-impressao {
+    display: none;
+}
+
+@page {
+    size: A4;
+    margin: 15mm;
+}
+
+@media print {
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #documento-impressao,
+    #documento-impressao * {
+        visibility: visible !important;
+    }
+
+    #documento-impressao {
+        display: block !important;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 0;
+        background: white !important;
+        color: #222 !important;
+        font-family: Arial, sans-serif !important;
+    }
+
+    #documento-impressao h1 {
+        margin-bottom: 8px;
+        text-align: center;
+        font-size: 22px;
+    }
+
+    #documento-impressao h2 {
+        margin-bottom: 30px;
+        text-align: center;
+        font-size: 18px;
+    }
+
+    #documento-impressao h3 {
+        margin-top: 28px;
+        margin-bottom: 12px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid #999;
+        font-size: 14px;
+    }
+
+    #documento-impressao > p {
+        margin-bottom: 12px;
+        font-size: 12px;
+    }
+
+    #documento-impressao .impressao-conteudo,
+    #documento-impressao .impressao-observacoes {
+        font-size: 12px;
+        line-height: 1.8;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .impressao-assinatura {
+        width: 250px;
+        margin: 80px auto 0;
+        text-align: center;
+    }
+
+    .impressao-assinatura div {
+        border-top: 1px solid #222;
+    }
+
+    .impressao-assinatura p {
+        margin-top: 8px;
+        font-size: 11px;
+    }
 }

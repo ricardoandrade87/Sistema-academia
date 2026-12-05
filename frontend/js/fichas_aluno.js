@@ -133,6 +133,82 @@ function criarTexto(tag, classe, texto) {
     return elemento;
 }
 
+
+function imprimirFicha(ficha) {
+    // Cria uma área exclusiva para impressão
+    const documento = document.createElement("section");
+    documento.id = "documento-impressao";
+
+    // Cabeçalho
+    const academia = criarTexto("h1", "", "STYLLU ACADEMIA");
+    const titulo = criarTexto("h2", "", "FICHA DE TREINO");
+
+    // Informações do aluno e da ficha
+    const aluno = criarTexto("p", "", `Aluno: ${nomeAluno.textContent}`);
+    const nome = criarTexto("p", "", `Ficha: ${ficha.nome}`);
+    const dia = criarTexto("p", "", `Dia: ${ficha.dia_semana}`);
+
+    // Conteúdo do treino
+    const tituloConteudo = criarTexto("h3", "", "CONTEÚDO DO TREINO");
+    const conteudo = criarTexto(
+        "p",
+        "impressao-conteudo",
+        ficha.conteudo || "Nenhum conteúdo cadastrado."
+    );
+
+    documento.append(
+        academia,
+        titulo,
+        aluno,
+        nome,
+        dia,
+        tituloConteudo,
+        conteudo
+    );
+
+    // Observações, caso existam
+    if (ficha.observacoes) {
+        const tituloObservacoes = criarTexto(
+            "h3",
+            "",
+            "OBSERVAÇÕES"
+        );
+
+        const observacoes = criarTexto(
+            "p",
+            "impressao-observacoes",
+            ficha.observacoes
+        );
+
+        documento.append(tituloObservacoes, observacoes);
+    }
+
+    // Assinatura
+    const assinatura = document.createElement("div");
+    assinatura.className = "impressao-assinatura";
+
+    const linha = document.createElement("div");
+    const textoAssinatura = criarTexto(
+        "p",
+        "",
+        "Assinatura do professor"
+    );
+
+    assinatura.append(linha, textoAssinatura);
+    documento.appendChild(assinatura);
+
+    // Adiciona o documento à página
+    document.body.appendChild(documento);
+
+    // Remove a área de impressão depois que a impressão terminar
+    window.addEventListener("afterprint", () => {
+        documento.remove();
+    }, { once: true });
+
+    window.print();
+}
+
+
 // Abre ou fecha uma ficha
 function alternarFicha(fichaId) {
     fichaAbertaId = fichaAbertaId === fichaId ? null : fichaId;
@@ -219,6 +295,14 @@ function renderizarFichas() {
             btnExcluir.className = "btn_excluir_ficha";
             btnExcluir.textContent = "Excluir ficha";
 
+            const btnImprimir = document.createElement("button");
+            btnImprimir.className = "btn_imprimir_ficha";
+            btnImprimir.textContent = "Imprimir";
+
+            btnImprimir.addEventListener("click", () => {
+                imprimirFicha(ficha);
+            });
+
             btnExcluir.addEventListener("click", () => {
                 excluirFicha(ficha);
             });
@@ -258,7 +342,7 @@ function renderizarFichas() {
                 await salvarEdicao(ficha, editor.value);
             });
 
-            acoes.append(btnEditar, btnSalvar, btnCancelar, btnExcluir);
+            acoes.append(btnEditar, btnSalvar, btnCancelar, btnExcluir, btnImprimir);
             corpo.appendChild(acoes);
 
             item.appendChild(corpo);
