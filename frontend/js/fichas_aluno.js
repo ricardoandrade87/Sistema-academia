@@ -215,6 +215,14 @@ function renderizarFichas() {
             btnEditar.className = "btn_editar_ficha";
             btnEditar.textContent = "Editar";
 
+            const btnExcluir = document.createElement("button");
+            btnExcluir.className = "btn_excluir_ficha";
+            btnExcluir.textContent = "Excluir ficha";
+
+            btnExcluir.addEventListener("click", () => {
+                excluirFicha(ficha);
+            });
+
             const btnSalvar = document.createElement("button");
             btnSalvar.className = "btn_salvar_ficha";
             btnSalvar.textContent = "Salvar";
@@ -237,6 +245,8 @@ function renderizarFichas() {
                 btnSalvar.hidden = false;
                 btnCancelar.hidden = false;
 
+                btnExcluir.hidden = true;
+
                 editor.focus();
             });
 
@@ -248,7 +258,7 @@ function renderizarFichas() {
                 await salvarEdicao(ficha, editor.value);
             });
 
-            acoes.append(btnEditar, btnSalvar, btnCancelar);
+            acoes.append(btnEditar, btnSalvar, btnCancelar, btnExcluir);
             corpo.appendChild(acoes);
 
             item.appendChild(corpo);
@@ -292,6 +302,33 @@ async function salvarEdicao(ficha, novoConteudo) {
 
     } catch (erro) {
         console.error("Erro ao atualizar ficha:", erro);
+        mostrarMensagem(erro.message);
+    }
+}
+
+// Exclui uma ficha de treino
+async function excluirFicha(ficha) {
+    const confirmar = confirm(
+        `Tem certeza que deseja excluir a ficha "${ficha.nome}"? Esta ação não poderá ser desfeita.`
+    );
+
+    if (!confirmar) {
+        return;
+    }
+
+    try {
+        await requisicao(`${API_URL}/fichas/${ficha.id}`, {
+            method: "DELETE"
+        });
+
+        fichaAbertaId = null;
+
+        mostrarMensagem("Ficha excluída com sucesso!");
+
+        await carregarFichas();
+
+    } catch (erro) {
+        console.error("Erro ao excluir ficha:", erro);
         mostrarMensagem(erro.message);
     }
 }

@@ -4,11 +4,25 @@
 ======================================== */
 
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
 }
 
 button {
     cursor: pointer;
+    font-family: "inter", sans-serif;
 }
 
 .alin {
@@ -62,6 +76,7 @@ header {
 
 .conteudo_fichas {
     width: 100%;
+    flex: 1;
     padding: 30px;
     color: var(--cor-texto);
     overflow-x: hidden;
@@ -530,28 +545,25 @@ header {
 
 @media (max-width: 650px) {
     .alin {
-        display: block;
+    display: block;
+    min-height: 100vh;
     }
 
     #menu {
-        display: none;
+    display: none;
     }
 
     #area_principal {
-        width: 100%;
-    }
-
-    header {
-        height: 80px;
-        min-height: 80px;
-    }
-
-    #ttlh h1 {
-        font-size: 28px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
     }
 
     .conteudo_fichas {
-        padding: 20px;
+    flex: 1;
+    min-height: calc(100vh - 80px);
+    padding: 20px;
     }
 
     .cabecalho_aluno_fichas {
@@ -607,4 +619,18 @@ header {
     .acoes_ficha button {
         flex: 1;
     }
+}
+
+.btn_excluir_ficha {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn_excluir_ficha:hover {
+    background-color: #b02a37;
 }
