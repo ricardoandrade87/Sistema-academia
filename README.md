@@ -46,7 +46,10 @@ próprio da academia.
 ### Banco de dados
 
 -   SQL
--   
+-   SQLite
+### Ferramentas de gerenciamento do banco de dados
+
+- DB browser for SQLite
 
 ## Testes de usabilidade
 
