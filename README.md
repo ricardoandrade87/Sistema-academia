@@ -19,7 +19,7 @@ treino da academia Styllus por meio do desenvolvimento de uma plataforma
 de cadastro de alunos, na qual o professor poderá realizar o cadastro do
 aluno, montar seu treino e imprimi-lo.
 
-## Definição do problema
+## Problematização
 
 Um dos componentes da equipe mencionou que o dono e professor da
 academia que frequenta ainda utiliza meios antiquados para a criação das
