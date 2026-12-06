@@ -1,5 +1,5 @@
 
-const API_URL = "http://0.0.0.0:5000/api";
+const API_URL = "/api";
 
 const listaDados = document.getElementById("lista_dados");
 const listaVazia = document.getElementById("lista_vazia");
