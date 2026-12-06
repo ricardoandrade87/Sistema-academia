@@ -14,7 +14,7 @@
 
 ## Objetivo do projeto
 
-O principal objetivo do projeto x é facilitar a criação das fichas de
+O principal objetivo do projeto é facilitar a criação das fichas de
 treino da academia Styllus por meio do desenvolvimento de uma plataforma
 de cadastro de alunos, na qual o professor poderá realizar o cadastro do
 aluno, montar seu treino e imprimi-lo.
