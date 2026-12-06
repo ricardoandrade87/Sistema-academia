@@ -1,4 +1,4 @@
-const API_URL = "http://0.0.0.0:5000";
+const API_URL = "";
 
 const confirmBtn = document.getElementById("confirm");
 const googleBtn = document.getElementById("google");
@@ -37,7 +37,7 @@ confirmBtn.addEventListener("click", async () => {
         window.location.href = "./home.html";
     } catch (error) {
         console.error("Erro de rede ao conectar no backend:", error);
-        alert("Erro ao conectar com o servidor. Verifique se o Flask está rodando em http://127.0.0.1:5000.");
+        alert("Erro ao conectar com o servidor. Tente novamente mais tarde.");
     } finally {
         confirmBtn.disabled = false;
     }

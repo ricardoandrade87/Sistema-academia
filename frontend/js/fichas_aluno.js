@@ -1,5 +1,5 @@
 
-const API_URL = "http://0.0.0.0:5000/api";
+const API_URL = "/api";
 
 // Identifica o aluno pela URL
 const parametros = new URLSearchParams(window.location.search);

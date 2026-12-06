@@ -1,5 +1,5 @@
 
-const API_URL = "http://0.0.0.0:5000/api/alunos";
+const API_URL = "/api/alunos";
 
 document.addEventListener("DOMContentLoaded", () => {
 
