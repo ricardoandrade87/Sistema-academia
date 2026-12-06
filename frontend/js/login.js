@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = "http://0.0.0.0:5000";
 
 const confirmBtn = document.getElementById("confirm");
 const googleBtn = document.getElementById("google");
