@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:5000/api/fichas";
+const API_URL = "http://0.0.0.0:5000/api/fichas";
 
 // Botão Cadastrar aluno
 document.getElementById("Lista_alunos").addEventListener("click", () => {
