@@ -27,7 +27,7 @@ fichas de seus alunos (lápis e papel). Diante dessa problemática, foi
 pensada a proposta de criação de um sistema de cadastro de alunos
 próprio da academia.
 
-## Programações utilizadas
+## Linguagens utilizadas
 
 ### Front-end
 
@@ -46,6 +46,7 @@ próprio da academia.
 ### Banco de dados
 
 -   SQL
+-   
 
 ## Testes de usabilidade
 
